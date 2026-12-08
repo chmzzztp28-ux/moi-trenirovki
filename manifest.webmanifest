@@ -1,1 +1,23 @@
-{"name":"МОИ ТРЕНИРОВКИ","short_name":"Тренировки","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f1ea","theme_color":"#eee6dc","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "МОИ ТРЕНИРОВКИ",
+  "short_name": "Тренировки",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1ea",
+  "theme_color": "#eee6dc",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
