@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://wbzvfgfxwzcieguqxznq.supabase.co data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Перенос карточек · Мои тренировки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1ea;color:#352c29;font:16px/1.5 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px 16px 48px}h1{font:700 33px Georgia,serif;margin:12px 0}h2{font-size:20px;margin-top:0}.panel{margin:16px 0;padding:17px;border-radius:20px;background:#fffaf5;border:1px solid #e8ded3}.muted{color:#66574e;font-size:14px}label.field{display:block;margin:10px 0 4px}input:not([type=checkbox]){width:100%;border:1px solid #d5c6b8;border-radius:10px;padding:10px;font:inherit}button{border:0;border-radius:11px;padding:11px 15px;background:#705c4c;color:white;font:inherit;margin:5px 5px 5px 0}button.secondary{color:#352c29;background:#ece2d8}button:disabled{opacity:.52}a{color:#6b4d3e}.card{display:grid;grid-template-columns:24px 64px minmax(0,1fr);align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e8ded3;overflow-wrap:anywhere}.card img,.thumb{width:64px;height:53px;object-fit:contain;background:#f2e8de;border-radius:8px}.card input{width:20px;height:20px;accent-color:#705c4c}.card small{display:block}.toolbar{margin:8px 0}.status{font-size:14px;min-height:1.3em}.warn{color:#8f2f25}[hidden]{display:none!important}
+</style></head>
+<body><main>
+<a href="./">← Мои тренировки</a><h1>Перенести карточки друзьям</h1>
+<p>Выбери упражнения из резервной копии. По общей ссылке будут видны только <strong>название, категория и выбранное фото</strong>. Копия целиком, даты, веса, подходы, описания и замеры не отправляются.</p>
+<section class="panel"><h2>1. Выбери копию с iPhone</h2><p class="muted">В приложении: «Настройки» → «Скачать копию JSON». Сохрани файл в «Файлы» и выбери его здесь. Это не заменит записи в приложении.</p>
+<label class="field" for="backup">Резервная копия JSON</label><input id="backup" type="file" accept=".json,application/json"><p id="fileStatus" class="status" role="status"></p></section>
+<section class="panel" id="preview" hidden><h2>2. Отметь, чем поделиться</h2><div class="toolbar"><button id="all" type="button" class="secondary">Выбрать все</button><button id="none" type="button" class="secondary">Снять выбор</button></div><p id="count" class="status" role="status"></p><div id="rows"></div></section>
+<section class="panel" id="publishPanel" hidden><h2>3. Опубликуй выбранное</h2>
+<form id="login"><label class="field" for="email">Почта администратора</label><input id="email" name="email" type="email" autocomplete="username" required><label class="field" for="password">Пароль администратора приложения</label><input id="password" name="password" type="password" autocomplete="current-password" required><button type="submit">Войти</button></form>
+<p id="loginStatus" class="status" role="status"></p>
+<button id="publish" type="button" disabled>Опубликовать выбранное</button><button id="logout" type="button" class="secondary" hidden>Выйти</button>
+<p id="progress" class="status" role="status"></p></section></main>
+<script src="./photos.js"></script><script src="./vendor/supabase-2.120.0.js"></script>
+<script>
+(() => {
+'use strict';
+const u='https://wbzvfgfxwzcieguqxznq.supabase.co', k='sb_publishable_ZhECpsQzDcfJ-LF6fNQJZQ_sYaZovxP';
+const $=s=>document.querySelector(s), n=s=>s.trim().toLocaleLowerCase('ru'), jpg=/^data:image\/(?:jpeg|png|webp|gif|bmp|heic|heif|avif);base64,[a-z0-9+/=\r\n]+$/i;
+const limit=100*1024*1024;
+let cards=[], user=null, busy=false;
+const c=window.supabase?.createClient(u,k,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
+const validPhoto=p=>typeof p==='string'&&p.length<47*1024*1024&&jpg.test(p);
+function extract(d) {
+  if(!d||typeof d!=='object'||Array.isArray(d)||!d.days||Array.isArray(d.days)||typeof d.days!=='object'||(d.library&&!Array.isArray(d.library)))throw Error('Это не копия «Моих тренировок».');
+  const byName=new Map();
+  function add(row){
+    if(!row||typeof row.name!=='string')return;
+    const name=row.name.trim();if(!name||name.length>200)return;
+    const category=typeof row.category==='string'&&row.category.trim()&&row.category.trim().length<=100?row.category.trim():'Силовая';
+    const photo=validPhoto(row.photo)?row.photo:'', key=n(name);
+    if(!byName.has(key))byName.set(key,{name,category,photo,selected:false,done:false,message:''});
+    else if(!byName.get(key).photo&&photo)byName.get(key).photo=photo;
+  }
+  for(const entry of d.library||[])add(entry);
+  for(const key of Object.keys(d.days).sort().reverse()){const day=d.days[key];if(Array.isArray(day))for(const entry of day)add(entry);}
+  return Array.from(byName.values());
+}
+const active=()=>cards.filter(row=>row.selected&&!row.done);
+function update(){
+  $('#count').textContent='Выбрано: '+active().length+' из '+cards.length;
+  $('#publish').disabled=!user||busy||!active().length;
+  $('#all').disabled=$('#none').disabled=$('#backup').disabled=$('#logout').disabled=busy;
+  for(const box of $('#rows').querySelectorAll('input'))box.disabled=busy||cards[+box.dataset.index].done;
+}
+function render(){
+  const p=$('#rows');p.replaceChildren();
+  cards.forEach((v,i)=>{
+    const l=document.createElement('label');l.className='card';
+    const cb=document.createElement('input');cb.type='checkbox';cb.dataset.index=i;cb.checked=v.selected;
+    cb.addEventListener('change',()=>{v.selected=cb.checked;update()});
+    const th=document.createElement(v.photo?'img':'span');th.className='thumb';if(v.photo){th.alt='';th.loading='lazy';th.src=v.photo;}
+    const txt=document.createElement('span'), name=document.createElement('strong'), sub=document.createElement('small');
+    name.textContent=v.name;sub.textContent=v.message||v.category+(v.photo?' · есть фото':' · без фото');txt.append(name,sub);l.append(cb,th,txt);p.append(l);
+  });update();
+}
+$('#backup').addEventListener('change',async e=>{
+ const f=e.target.files[0]; cards=[];$('#preview').hidden=$('#publishPanel').hidden=true;$('#progress').textContent='';$('#rows').replaceChildren();update();
+ if(!f)return;
+ try{
+  if(f.size>limit)throw Error('Копия больше 100 МБ. Попробуй открыть её на ноутбуке и сообщи размер.');
+  cards=extract(JSON.parse(await f.text()));
+  if(!cards.length)throw Error('В этой копии нет карточек упражнений.');
+  $('#fileStatus').textContent='Карточек найдено: '+cards.length+'. Повторяющиеся названия объединены.';
+  $('#preview').hidden=$('#publishPanel').hidden=false;render();
+ }catch(e){$('#fileStatus').textContent=e instanceof SyntaxError?'Не удалось прочитать JSON. Скачай копию из приложения ещё раз.':e.message;}
+});
+$('#all').onclick=()=>{for(const r of cards)if(!r.done)r.selected=true;render()};
+$('#none').onclick=()=>{for(const r of cards)r.selected=false;render()};
+$('#login').addEventListener('submit',async e=>{
+ e.preventDefault();let b=e.target.querySelector('button');b.disabled=true;$('#loginStatus').textContent='';
+ try{if(!c)throw Error('Не удалось загрузить приложение. Обнови страницу.');
+   const {data,error}=await c.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
+   if(error||!data.user)throw Error('Не удалось войти. Проверь почту и пароль приложения.');
+   user=data.user.id;$('#login').reset();$('#login').hidden=true;$('#logout').hidden=false;
+   $('#loginStatus').textContent='Вход выполнен.';
+ }catch(e){$('#password').value='';$('#loginStatus').textContent=e.message;}finally{b.disabled=false;update();}
+});
+$('#logout').onclick=async()=>{if(busy)return;try{await c.auth.signOut({scope:'local'})}finally{user=null;$('#login').hidden=false;$('#logout').hidden=true;$('#loginStatus').textContent='Выход выполнен.';update();}};
+async function hash(data){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')}
+async function cardId(name){const h=await hash(new TextEncoder().encode('workout:exercise:'+n(name)));return h.slice(0,8)+'-'+h.slice(8,12)+'-8'+h.slice(13,16)+'-a'+h.slice(17,20)+'-'+h.slice(20,32);}
+async function publishRow(v,byName){
+ const existing=byName.get(n(v.name));
+ if(existing&&(existing.photo_path||!v.photo))return 'Уже есть в общей библиотеке';
+ const id=existing?.id||await cardId(v.name);
+ const row={id,name:v.name,category:v.category};
+ if(v.photo){
+  const source=await WorkoutPhotos.blobFor(v.photo);
+  if(!source)throw Error('Фото не найдено');
+  const blob=await WorkoutPhotos.optimize(source);
+  const object=id+'/'+await hash(await blob.arrayBuffer())+'.jpg';
+  let {error}=await c.storage.from('exercise-photos').upload(object,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'86400'});
+  if(error)throw error;
+  row.photo_path=object;
+ }
+ if(existing){
+  const {error}=await c.from('exercises').update({photo_path:row.photo_path}).eq('id',id).eq('archived',false).is('photo_path',null);
+  if(error)throw error;
+ }else{
+  const {error}=await c.from('exercises').insert(row);
+  if(error)throw error;
+ }
+ byName.set(n(v.name),row);
+ return 'Опубликовано';
+}
+$('#publish').onclick=async()=>{
+ if(!c||!user||busy||!active().length)return;
+ const chosen=active();
+ if(!confirm('Опубликовать карточки: '+chosen.length+'? Названия, категории и фото увидят все, у кого есть ссылка на приложение.'))return;
+ busy=true;update();let done=0,skip=0,fail=0;
+ try{
+  $('#progress').textContent='Проверяю общую библиотеку…';
+  let byName=new Map();
+  for(let offset=0;;offset+=200){
+   const {data,error}=await c.from('exercises').select('id,name,photo_path').eq('archived',false).order('id').range(offset,offset+199);
+   if(error)throw error;
+   for(const v of data)byName.set(n(v.name),v);
+   if(data.length<200)break;
+  }
+  for(const [i,v] of chosen.entries()){
+   $('#progress').textContent='Обработано '+i+' из '+chosen.length+'…';
+   try{v.message=await publishRow(v,byName);v.done=true;v.selected=false;if(v.message==='Опубликовано')done++;else skip++;}
+   catch{v.message='Не удалось отправить. Можно повторить.';fail++;}
+  }
+  $('#progress').textContent='Опубликовано: '+done+'. Уже были: '+skip+'. Не отправлено: '+fail+'.'+(fail?' Неотправленные карточки остались выбранными.':'');
+ }catch{$('#progress').textContent='Не удалось прочитать общую библиотеку. Проверь интернет и повтори.'}
+ finally{busy=false;render();}
+};
+})();
+</script></body></html>
