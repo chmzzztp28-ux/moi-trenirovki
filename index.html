@@ -26,14 +26,15 @@ const SHARED_LIBRARY=[{"id": "shared-1", "name": "Подтягивания в г
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const localDate=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};$('#day').value=localDate();$('#bodyForm [name=date]').value=localDate();function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2300)}function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Не удалось сохранить запись. Проверь место на устройстве или скачай резервную копию.');return false}return true}function entries(){return db.days[$('#day').value]||[]}function uid(){return Date.now()+Math.random()}
 function norm(s){return String(s||'').trim().toLocaleLowerCase('ru')}
 function migrate(){
- let seen=new Set(db.library.map(x=>norm(x.name)));
+ let seen=new Set(db.library.map(x=>norm(x.name))),seedLibrary=db.personalLibraryInitialized!==true;
  Object.values(db.days).forEach(arr=>arr.forEach(e=>{
-  if(!seen.has(norm(e.name))){db.library.push({id:uid(),name:e.name,category:e.category||'Силовая',notes:e.notes||'',photo:e.photo||'',sets:+e.sets||3,reps:e.reps||'',weight:e.weight||''});seen.add(norm(e.name))}
-  else{let b=db.library.find(x=>norm(x.name)===norm(e.name));if(b&&!b.photo&&e.photo)b.photo=e.photo}
+  if(seedLibrary&&!seen.has(norm(e.name))){db.library.push({id:uid(),name:e.name,category:e.category||'Силовая',notes:e.notes||'',photo:e.photo||'',sets:+e.sets||3,reps:e.reps||'',weight:e.weight||''});seen.add(norm(e.name))}
+  else if(seedLibrary){let b=db.library.find(x=>norm(x.name)===norm(e.name));if(b&&!b.photo&&e.photo)b.photo=e.photo}
   if(!Array.isArray(e.setDetails)){let reps=String(e.reps||'').trim();let nums=reps.match(/\d+/g)||[];let count=Math.max(1,+e.sets||1);
    e.setDetails=Array.from({length:count},(_,i)=>({reps:nums.length===count?nums[i]:reps,weight:String(e.weight||''),done:!!e.done}))}
   e.done=e.setDetails.every(s=>s.done)
  }));
+ db.personalLibraryInitialized=true;
 }
 let deletedWorkout=null, moveFrom='', exerciseToEdit=null;
 function renderDay(){
@@ -110,9 +111,10 @@ $('#moveWorkoutForm').addEventListener('submit',e=>{
  if(!save()){if(previous)db.days[to]=previous;else delete db.days[to];db.days[from]=moved;$('#moveError').textContent='Не удалось сохранить дату. Тренировка осталась на месте.';return;}
  $('#day').value=to;$('#moveWorkoutDialog').close();renderDay();renderPicker();toast('Дата тренировки изменена');
 });
-function openExerciseEditor(row){
+function openExerciseEditor(row,library=false){
  if(!row)return;
- const f=$('#editExerciseForm');exerciseToEdit={row,day:$('#day').value};f.reset();
+ const f=$('#editExerciseForm');exerciseToEdit={row,day:$('#day').value,library};f.reset();
+ $('#editExerciseDialog h2').textContent=library?'Изменить карточку в моей библиотеке':'Изменить упражнение';
  f.elements.name.value=row.name||'';f.elements.notes.value=row.notes||'';
  const selector=f.elements.category;
  selector.querySelectorAll('[data-custom]').forEach(o=>o.remove());
@@ -129,12 +131,13 @@ $('#editExerciseForm').addEventListener('submit',async e=>{
  button.disabled=true;const cancel=f.querySelector('[data-close-editor]');cancel.disabled=true;status.textContent='';
  const d=$('#editExerciseDialog'), prevent=ev=>ev.preventDefault();d.addEventListener('cancel',prevent);
  try{
-  const {row,day}=target, changed=photo?await WorkoutPhotos.put(await WorkoutPhotos.optimize(photo)):remove?'':row.photo;
-  if(!db.days[day]?.includes(row))throw Error('Это упражнение уже не на выбранной дате.');
+  const {row,day,library}=target;
+  const changed=photo?await WorkoutPhotos.put(await WorkoutPhotos.optimize(photo)):remove?'':row.photo;
+  if(!(library?db.library:db.days[day])?.includes(row))throw Error('Этой карточки больше нет.');
   const old={name:row.name,notes:row.notes,category:row.category,photo:row.photo};
   Object.assign(row,{name,notes,category,photo:changed});
   if(!save()){Object.assign(row,old);throw Error('Не удалось сохранить изменения. Старая запись не удалена.');}
-  d.close();renderDay();renderPicker();toast('Упражнение обновлено');
+  d.close();if(library)renderLibrary();else renderDay();renderPicker();toast(library?'Карточка обновлена':'Упражнение обновлено');
  }catch(err){status.textContent=err.message||'Не удалось сохранить упражнение.';}
  finally{d.removeEventListener('cancel',prevent);button.disabled=false;cancel.disabled=false;}
 });
@@ -157,16 +160,22 @@ function renderSharedLibrary(){let q=norm($('#sharedSearch').value);let items=SH
 $('#sharedSearch').addEventListener('input',renderSharedLibrary);$('#sharedLibraryList').onclick=e=>{if(e.target.dataset.sharedAdd){addFromLibrary(e.target.dataset.sharedAdd);switchTab('today')}};
 function renderLibrary(){
  let q=norm($('#librarySearch').value),items=db.library.filter(x=>norm(x.name).includes(q));
- $('#libraryList').innerHTML=items.length?items.map(x=>`<div class="library-item">${WorkoutPhotos.markup(x.photo)}<div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)}</div></div><button class="secondary small" data-libedit="${x.id}">✎</button><button class="small" data-libadd="${x.id}">+ В день</button></div>`).join(''):'<p class="muted">Пока нет упражнений.</p>';
+ $('#libraryList').innerHTML=items.length?items.map(x=>`<div class="library-item">${WorkoutPhotos.markup(x.photo)}<div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)}</div></div><div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" class="secondary small" data-libedit="${esc(x.id)}">Изменить</button><button type="button" class="danger small" data-libdelete="${esc(x.id)}">Удалить</button><button type="button" class="small" data-libadd="${esc(x.id)}">+ В день</button></div></div>`).join(''):'<p class="muted">Пока нет упражнений.</p>';
 }
 $('#librarySearch').addEventListener('input',renderLibrary);
 $('#libraryList').onclick=e=>{
- let t=e.target,id=t.dataset.libadd||t.dataset.libedit;if(!id)return;
+ const t=e.target.closest('button');
+ if(!t)return;
+ const id=t.dataset.libadd||t.dataset.libedit||t.dataset.libdelete;
+ if(!id)return;
  if(t.dataset.libadd){addFromLibrary(id);switchTab('today');return}
- let b=db.library.find(x=>String(x.id)===id);if(!b)return;
- let name=prompt('Название в библиотеке',b.name);if(name===null)return;if(!name.trim())return toast('Нужно название');
- b.name=name.trim();let notes=prompt('Описание / техника',b.notes||'');if(notes!==null)b.notes=notes;
- save();renderLibrary();renderPicker()
+ const i=db.library.findIndex(x=>String(x.id)===id), card=db.library[i];
+ if(!card)return;
+ if(t.dataset.libedit){openExerciseEditor(card,true);return}
+ if(!confirm(`Удалить «${card.name}» из моей библиотеки? В сохранённых тренировках упражнение останется.`))return;
+ db.library.splice(i,1);
+ if(!save()){db.library.splice(i,0,card);return}
+ renderLibrary();renderPicker();toast('Карточка удалена из моей библиотеки');
 };
 $('#exerciseForm').addEventListener('submit',async e=>{
  e.preventDefault();let f=e.target,v=new FormData(f),button=f.querySelector('button[type=submit]'),d=$('#day').value;
