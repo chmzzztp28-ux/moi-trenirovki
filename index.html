@@ -10,7 +10,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#796454;font-size:14px}
 .day-actions,.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 dialog{max-width:min(100% - 24px,490px);width:100%;max-height:85dvh;overflow:auto;background:#fffaf5;color:#352c29;border:1px solid #e8ded3;border-radius:20px;padding:20px}
 dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21px;height:21px;flex-shrink:0}.hide-when-empty[hidden],#undoDay[hidden]{display:none}
-#body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}.template-group{padding:10px 0;border-top:1px solid #e8dbd1}.template-group h3{margin:0 0 8px;color:#614638;font-size:1.04rem}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
+#body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}.template-group{padding:10px 0;border-top:1px solid #e8dbd1}.template-group h3{margin:0 0 8px;color:#614638;font-size:1.04rem}.last-session{padding:8px 10px;margin:9px 0;border-radius:10px;background:#f2e9df;color:#543f32;font-size:.81rem;overflow-wrap:anywhere}.last-session b,.last-session span{display:block}.last-session span{margin-top:3px}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
 <section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
 <section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyList"></div></div></section>
 <section id="templates" class="hidden"><div class="panel"><h2>Шаблоны тренировок</h2>
@@ -73,8 +73,42 @@ function migrate(){
  db.personalLibraryInitialized=true;
 }
 let deletedWorkout=null, moveFrom='', exerciseToEdit=null;
+function lastSessionsFor(day,rows){
+ const remaining=new Set(rows.map(row=>norm(row.name))), result=new Map();
+ if(!day||!remaining.size)return result;
+ const dates=Object.keys(db.days).filter(d=>d<day&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d)).sort().reverse();
+ for(const date of dates){
+  const found=new Map();
+  for(const row of db.days[date]){
+   const key=norm(row.name);
+   if(!remaining.has(key))continue;
+   const done=(row.setDetails||[]).filter(set=>set?.done);
+   if(done.length){const sets=found.get(key)||[];sets.push(...done);found.set(key,sets);}
+  }
+  for(const [key,sets] of found){result.set(key,{date,sets});remaining.delete(key);}
+  if(!remaining.size)break;
+ }
+ return result;
+}
+function lastSessionMarkup(record,day){
+ if(!record)return '';
+ const {date,sets}=record,groups=[];
+ for(const set of sets){
+  const reps=String(set.reps??'').trim(), weight=String(set.weight??'').trim().replace('.',',');
+  const prev=groups.at(-1);
+  if(prev&&prev.reps===reps&&prev.weight===weight)prev.count++;
+  else groups.push({reps,weight,count:1});
+ }
+ const dateLabel=date.slice(0,4)===day.slice(0,4)?date.slice(5).split('-').reverse().join('.'):date.split('-').reverse().join('.');
+ const summary=groups.map(({reps,weight,count})=>{
+  const repsLabel=reps?count+' × '+reps:count+' подх.';
+  return repsLabel+(weight!==''?' · '+weight+' кг':'');
+ }).join('; ');
+ return '<p class="last-session"><b>В прошлый раз · '+esc(dateLabel)+'</b><span>'+esc(summary)+'</span></p>';
+}
 function renderDay(){
  const arr=entries(),completed=arr.filter(x=>x.setDetails?.every(s=>s.done)).length;
+ const day=$('#day').value,prior=lastSessionsFor(day,arr);
  $('#dayActions').hidden=!arr.length;$('#undoDay').hidden=!deletedWorkout;
  $('#undoTemplateReplace').hidden=!canUndoTemplateReplace();
  $('#dayProgress').textContent=`${completed} из ${arr.length} выполнено`;
@@ -84,6 +118,7 @@ function renderDay(){
  <div class="exercise-actions"><button class="secondary small" data-edit="${i}" aria-label="Изменить упражнение">✎</button><button class="danger small" data-del="${i}" aria-label="Удалить упражнение">✕</button></div></div>
  ${WorkoutPhotos.markup(e.photo,"Упражнение")}
  ${e.notes?`<p class="muted">${esc(e.notes)}</p>`:''}
+ ${lastSessionMarkup(prior.get(norm(e.name)),day)}
  <details open><summary>Подходы: ${e.setDetails.filter(s=>s.done).length} из ${e.setDetails.length} выполнено</summary>
  <div class="muted setrow"><span>✓</span><span>Повторы / время</span><span>Вес, кг</span><span></span></div>
  ${e.setDetails.map((s,j)=>`<div class="setrow"><input class="check" type="checkbox" data-set="${i}:${j}" ${s.done?'checked':''} aria-label="Подход ${j+1}">
