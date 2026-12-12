@@ -11,12 +11,33 @@ details{margin-top:10px}summary{cursor:pointer;color:#796454;font-size:14px}
 dialog{max-width:min(100% - 24px,490px);width:100%;max-height:85dvh;overflow:auto;background:#fffaf5;color:#352c29;border:1px solid #e8ded3;border-radius:20px;padding:20px}
 dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21px;height:21px;flex-shrink:0}.hide-when-empty[hidden],#undoDay[hidden]{display:none}
 #body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}.template-group{padding:10px 0;border-top:1px solid #e8dbd1}.template-group h3{margin:0 0 8px;color:#614638;font-size:1.04rem}.last-session{padding:8px 10px;margin:9px 0;border-radius:10px;background:#f2e9df;color:#543f32;font-size:.81rem;overflow-wrap:anywhere}.last-session b,.last-session span{display:block}.last-session span{margin-top:3px}.rest-panel{margin:12px 0;padding:10px 12px;border:1px solid #e5d7ca;border-radius:12px}.rest-panel h3{margin:0 0 6px;font-size:1rem}.rest-controls{flex-wrap:wrap;gap:6px;margin-top:5px}.rest-controls label{margin:0;font-size:.81rem}.rest-controls select{width:auto;margin:0;padding:6px 9px}.rest-controls input[type=checkbox]{margin:0}.rest-controls .row{gap:5px}
-#restDock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;background:#563f32;color:#fff;border-radius:14px;box-shadow:0 4px 16px #28180e40;font-size:.83rem}#restDock[hidden]{display:none}#restClock{font-variant-numeric:tabular-nums;font-size:1.04rem}#restDock.finished{background:#36543e}#progress [hidden]{display:none!important}.progress-table{width:100%;margin-top:8px;border-collapse:collapse;font-size:.81rem}.progress-table th,.progress-table td{padding:7px 3px;text-align:left;border-bottom:1px solid #e8dbd1}.progress-table tbody th{font-weight:500}#progressExercise{min-width:0}.swap-actions{margin-top:7px;gap:6px;flex-wrap:wrap}#swapOptions{max-height:min(34vh,280px);overflow:auto;margin-top:8px;display:grid;gap:5px}.swap-choice{width:100%;text-align:left;border-radius:10px;overflow-wrap:anywhere}.swap-choice span{display:block;font-size:.73rem;margin-top:2px}.swap-choice[aria-pressed=true]{background:#e2d2c4;box-shadow:inset 0 0 0 1px #866a56}#swapSelected:empty{display:none}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
+#restDock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;background:#563f32;color:#fff;border-radius:14px;box-shadow:0 4px 16px #28180e40;font-size:.83rem}#restDock[hidden]{display:none}#restClock{font-variant-numeric:tabular-nums;font-size:1.04rem}#restDock.finished{background:#36543e}#progress [hidden]{display:none!important}.progress-table{width:100%;margin-top:8px;border-collapse:collapse;font-size:.81rem}.progress-table th,.progress-table td{padding:7px 3px;text-align:left;border-bottom:1px solid #e8dbd1}.progress-table tbody th{font-weight:500}#progressExercise{min-width:0}.swap-actions{margin-top:7px;gap:6px;flex-wrap:wrap}#swapOptions{max-height:min(34vh,280px);overflow:auto;margin-top:8px;display:grid;gap:5px}.swap-choice{width:100%;text-align:left;border-radius:10px;overflow-wrap:anywhere}.swap-choice span{display:block;font-size:.73rem;margin-top:2px}.swap-choice[aria-pressed=true]{background:#e2d2c4;box-shadow:inset 0 0 0 1px #866a56}#swapSelected:empty{display:none}#historyCalendar{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e8ded3}
+.cal-head{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;text-align:center;gap:6px;margin-bottom:8px}
+.cal-head b{font-size:.98rem}.cal-head button{padding:0;min-height:42px;border-radius:12px;font-size:1.35rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-weekdays{margin-bottom:5px;color:#6b5c53;font-size:.73rem}
+.cal-grid button{display:grid;place-content:center;justify-items:center;gap:3px;min-height:43px;min-width:0;padding:2px;border-radius:9px;font-size:.87rem;font-variant-numeric:tabular-nums;background:#f8f0e9;color:#352c29;border:1px solid transparent}
+.cal-grid button[aria-current=date]{border-color:#876954}.cal-grid button:hover{border-color:#876954}
+.cal-dot{font:700 .65rem/1 system-ui;min-width:1em;min-height:1em;text-align:center}
+.cal-grid .cal-done,.cal-legend .cal-done{background:#e2eee2;color:#284e32}
+.cal-grid .cal-part,.cal-legend .cal-part{background:#f8e7c7;color:#714c11}
+.cal-grid .cal-plan,.cal-legend .cal-plan{background:#e7edf5;color:#2e466c}
+.cal-grid .cal-open,.cal-legend .cal-open{background:#eee3db;color:#5e4637}
+.cal-legend{display:flex;gap:5px 9px;flex-wrap:wrap;font-size:.72rem;color:#51443d;margin-top:8px}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px}.cal-legend i{font-style:normal;padding:1px 5px;border-radius:4px;font-weight:700}
+.cal-note{margin:8px 0 0}.hist-list-title{margin:0 0 6px;font-size:.97rem}
+</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
 <section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
 <div class="row rest-controls"><label class="row"><input type="checkbox" class="check" id="restAuto"> Автозапуск после подхода</label><label class="row"><input type="checkbox" class="check" id="restSound"> Со звуком</label></div>
 </div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
-<section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyList"></div></div></section>
+<section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyCalendar" aria-label="Календарь тренировок">
+<div class="cal-head"><button type="button" class="secondary" id="calPrev" aria-label="Предыдущий месяц">‹</button><b id="calMonth" aria-live="polite"></b><button type="button" class="secondary" id="calNext" aria-label="Следующий месяц">›</button></div>
+<div class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+<div class="cal-grid" id="calDays" role="group" aria-labelledby="calMonth"></div>
+<div class="cal-legend"><span><i class="cal-done" aria-hidden="true">✓</i> Выполнена</span><span><i class="cal-part" aria-hidden="true">◐</i> Частично</span><span><i class="cal-plan" aria-hidden="true">●</i> Запланирована</span><span><i class="cal-open" aria-hidden="true">○</i> Без отметок</span></div>
+<p class="muted cal-note">Нажми на дату, чтобы открыть этот день.</p>
+</div><h3 class="hist-list-title">Все сохранённые тренировки</h3><div id="historyList"></div></div></section>
 <section id="progress" class="hidden"><div class="panel"><h2>Рабочие веса</h2>
 <p class="foot">Каждая точка показывает самый тяжёлый отмеченный подход за дату. Неотмеченные подходы не учитываются.</p>
 <div class="grid2"><div><label for="progressExercise">Упражнение</label><select id="progressExercise"></select></div>
@@ -560,7 +581,48 @@ $('#copyPrev').onclick=()=>{
  db.days[d]||=[];db.days[d].push(...db.days[prior].map(x=>({...x,id:uid(),done:false,setDetails:x.setDetails.map(s=>({...s,done:false}))})));
  save();renderDay();toast('Программа скопирована')
 };
-function renderHistory(){let days=Object.entries(db.days).filter(([d,a])=>a.length).sort((a,b)=>b[0].localeCompare(a[0]));$('#historyList').innerHTML=days.length?days.map(([d,a])=>`<div class="exercise row spread"><div><b>${esc(d)}</b><div class="muted">${a.filter(x=>x.done).length} из ${a.length} выполнено</div></div><button class="secondary small" data-go="${d}">Открыть</button></div>`).join(''):'<p class="muted">История пока пуста.</p>'}$('#historyList').onclick=e=>{let d=e.target.dataset.go;if(d){$('#day').value=d;switchTab('today')}};
+let calendarMonth=null;
+const calendarMonthFormat=new Intl.DateTimeFormat('ru-RU',{year:'numeric',month:'long'});
+const calendarDayFormat=new Intl.DateTimeFormat('ru-RU',{dateStyle:'long'});
+function calendarStatus(rows,key,today){
+ if(!rows?.length)return ['','', 'Тренировок нет'];
+ let total=0, marked=0;
+ for(const row of rows){for(const set of (row.setDetails||[])){total++;if(set.done)marked++;}}
+ if(total && marked===total)return ['cal-done','✓','Выполнена'];
+ if(marked)return ['cal-part','◐','Частично выполнена'];
+ return key>today?['cal-plan','●','Запланирована']:['cal-open','○','Без отметок'];
+}
+function renderCalendar(){
+ if(!calendarMonth){
+  const [y,m]=localDate().split('-').map(Number);
+  calendarMonth=new Date(y,m-1,1,12);
+ }
+ const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();
+ const monthText=calendarMonthFormat.format(calendarMonth).replace(/\s*г\.$/,'');
+ $('#calMonth').textContent=monthText.charAt(0).toUpperCase()+monthText.slice(1);
+ const today=localDate(),pad=(calendarMonth.getDay()+6)%7;
+ const count=new Date(y,m+1,0,12).getDate();
+ const prefix=String(y).padStart(4,'0')+'-'+String(m+1).padStart(2,'0')+'-';
+ let markup='<span aria-hidden="true"></span>'.repeat(pad);
+ for(let d=1;d<=count;d++){
+  const key=prefix+String(d).padStart(2,'0');
+  const [style,symbol,status]=calendarStatus(db.days[key],key,today);
+  const label=calendarDayFormat.format(new Date(y,m,d,12))+': '+status;
+  markup+=`<button type="button" class="${style}" data-cal-date="${key}" aria-label="${esc(label)}" ${key===today?'aria-current="date"':''}><span>${d}</span><span class="cal-dot" aria-hidden="true">${symbol}</span></button>`;
+ }
+ $('#calDays').innerHTML=markup;
+}
+function stepCalendar(step){
+ const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();
+ const next=new Date(y,m+step,1,12);
+ if(next.getFullYear()<100||next.getFullYear()>9999)return;
+ calendarMonth=next;renderCalendar();
+}
+$('#calPrev').onclick=()=>stepCalendar(-1);
+$('#calNext').onclick=()=>stepCalendar(1);
+function openHistoryDay(d){if(!d)return;$('#day').value=d;switchTab('today');}
+$('#calDays').onclick=e=>openHistoryDay(e.target.closest('[data-cal-date]')?.dataset.calDate);
+function renderHistory(){renderCalendar();let days=Object.entries(db.days).filter(([d,a])=>a.length).sort((a,b)=>b[0].localeCompare(a[0]));$('#historyList').innerHTML=days.length?days.map(([d,a])=>`<div class="exercise row spread"><div><b>${esc(d)}</b><div class="muted">${a.filter(x=>x.done).length} из ${a.length} выполнено</div></div><button class="secondary small" data-go="${esc(d)}">Открыть</button></div>`).join(''):'<p class="muted">История пока пуста.</p>'}$('#historyList').onclick=e=>{const d=e.target.closest('[data-go]')?.dataset.go;if(!d)return;const [y,m]=d.split('-').map(Number);if(y>=100&&m>=1&&m<=12)calendarMonth=new Date(y,m-1,1,12);openHistoryDay(d);};
 const bodyFields=[
  ['weight','Вес','кг'],['height','Рост','см'],['calfLeft','Левая икра','см'],['calfRight','Правая икра','см'],
  ['thighLeft','Левое бедро','см'],['thighRight','Правое бедро','см'],
