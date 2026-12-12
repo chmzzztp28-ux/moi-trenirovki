@@ -49,12 +49,17 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 #weekDays.summary-year{grid-template-columns:repeat(3,minmax(0,1fr))}
 #weekDays.summary-year button{min-height:50px;overflow-wrap:anywhere;line-height:1.15}
 #weekDays.summary-year b{font-size:.72rem}
+.catalog-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.catalog-filters label,.catalog-filters select{min-width:0;width:100%}
+#starterPreview{padding-left:1.35rem}
+#starterPreview li{margin:.45rem 0}
+#openStarter{margin-top:12px}
 </style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
-<section id="today"><div class="panel"><div id="trainingDaysCard" aria-labelledby="trainingDaysLabel"><strong id="trainingDaysNumber" aria-live="polite" aria-describedby="trainingDaysLabel">0</strong><div id="trainingDaysInfo"><b id="trainingDaysLabel">Дней с тренировками</b><div id="trainingDaysCaption">За всё время · день с хотя бы одним отмеченным подходом</div><span id="trainingMoodText" role="status"></span></div><span id="trainingMoodIcon" aria-hidden="true"></span></div><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
+<section id="today"><div class="panel"><div id="trainingDaysCard" aria-labelledby="trainingDaysLabel"><strong id="trainingDaysNumber" aria-live="polite" aria-describedby="trainingDaysLabel">0</strong><div id="trainingDaysInfo"><b id="trainingDaysLabel">Дней с тренировками</b><div id="trainingDaysCaption">За всё время · день с отметкой о выполнении упражнения</div><span id="trainingMoodText" role="status"></span></div><span id="trainingMoodIcon" aria-hidden="true"></span></div><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><button id="openStarter" type="button">Начать с готовой тренировки</button><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
 <div class="row rest-controls"><label class="row"><input type="checkbox" class="check" id="restAuto"> Автозапуск после подхода</label><label class="row"><input type="checkbox" class="check" id="restSound"> Со звуком</label></div>
-</div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div id="newStrength"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div></div></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div><div id="newCardio" hidden></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
-<section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyCalendar" aria-label="Календарь тренировок">
+</div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div class="catalog-filters" data-catalog-filter="picker"></div><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div id="newStrength"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div></div></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div><div id="newCardio" hidden></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
+<section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div class="catalog-filters" data-catalog-filter="shared"></div><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div class="catalog-filters" data-catalog-filter="personal"></div><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyCalendar" aria-label="Календарь тренировок">
 <div class="cal-head"><button type="button" class="secondary" id="calPrev" aria-label="Предыдущий месяц">‹</button><b id="calMonth" aria-live="polite"></b><button type="button" class="secondary" id="calNext" aria-label="Следующий месяц">›</button></div>
 <div class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
 <div class="cal-grid" id="calDays" role="group" aria-labelledby="calMonth"></div>
@@ -120,6 +125,10 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <p class="foot">Сохранятся упражнения, подходы, повторы, веса и фото. Отметки о выполнении сбросятся только у копии.</p>
 <p class="foot" id="copyWorkoutError" role="status"></p><div class="editor-actions"><button type="submit">Копировать</button><button type="button" class="secondary" data-close-editor>Отмена</button></div>
 </form></dialog><dialog id="moveWorkoutDialog" aria-labelledby="moveWorkoutTitle"><form id="moveWorkoutForm"><h2 id="moveWorkoutTitle">Изменить дату тренировки</h2><label for="targetWorkoutDate">Новая дата</label><input id="targetWorkoutDate" name="date" type="date" required><p class="foot" id="moveError" role="status"></p><div class="editor-actions"><button type="submit">Сохранить дату</button><button type="button" class="secondary" data-close-editor>Отмена</button></div></form></dialog>
+<dialog id="starterDialog" aria-labelledby="starterTitle"><h2 id="starterTitle">Начать с готовой тренировки</h2>
+<form id="starterForm"><div class="grid2"><div><label for="starterDate">Дата тренировки</label><input id="starterDate" type="date" required></div>
+<div><label for="starterSelection">Готовый план</label><select id="starterSelection"></select></div></div>
+<ol id="starterPreview"></ol><p class="foot" id="starterStatus" role="status"></p><div class="editor-actions"><button type="submit" id="starterApply">Добавить на эту дату</button><button type="button" class="secondary" data-close-editor>Отмена</button></div></form></dialog>
 <dialog id="exerciseSwapDialog" aria-labelledby="swapTitle">
 <h2 id="swapTitle">Заменить упражнение</h2><p class="foot" id="swapSource"></p>
 <label for="swapSearch">Поиск по библиотеке</label><input id="swapSearch" type="search" placeholder="Например, жим">
@@ -612,16 +621,92 @@ function addFromLibrary(id){
  db.days[d].push({...(isCardio(b)?{cardioMinutes:previous?.cardioMinutes??b.cardioMinutes??'',cardioPulse:previous?.cardioPulse??b.cardioPulse??'120'}:{}),id:uid(),name:b.name,category:b.category,notes:b.notes,photo:b.photo,setDetails,sets:setDetails.length,reps:b.reps,weight:b.weight,done:false});
  save();renderDay();toast('Добавлено из библиотеки')
 }
+const catalogMuscles=[
+ ['legs','Ноги и ягодицы',/ног|бед[её]?р|бедр|ягод|присед|румын|носки|икр|гиперэкстенз|мах.*кроссовер|кроссовер.*мах/],
+ ['back','Спина',/подтяг|вертикальн.*блок|горизонтальн.*блок|тяга.*(?:к поясу|в наклоне)|гиперэкстенз|тяга.*(?:обротным|обратным)/],
+ ['chest','Грудь',/отжим|жим.*(?:от груди|л[её]жа)|сведени.*пек.*дек(?!.*обратн)/],
+ ['shoulders','Плечи',/жим.*сидя|гантел.*в стороны|обратная бабочка/],
+ ['arms','Руки',/бицеп|трицеп|сгибание рук|разгибание рук|верхн.*блок.*рук/],
+ ['core','Пресс и корпус',/планка|скручив|пресс|корпус/]
+];
+const catalogGear=[
+ ['machine','Тренажёр',/тренаж|гравитрон|грааитрон|смит|жим ног|пек.?дек|бабочка|эллипс|дорожк|велосипед/],
+ ['cable','Блок / кроссовер',/кроссовер|(?:верхн|нижн|вертикальн|горизонтальн)\S*\s+блок/],
+ ['dumbbell','Гантели',/гантел/],
+ ['barbell','Штанга',/штанг/],
+ ['bodyweight','Без оборудования',/отжим|планка|скручив|присед.*(?:без веса|с собственным весом)/]
+];
+const catalogNormalize=s=>norm(s).replace(/ё/g,'е');
+function catalogTags(card,groups){
+ const name=catalogNormalize(card.name);
+ return groups.filter(([key,,re])=>re.test(name)&&!(groups===catalogGear&&key==='bodyweight'&&/тренаж|гантел|штанг|блок|кроссовер/.test(name))).map(([key])=>key);
+}
+function catalogMatch(card,q,where){
+ if(!catalogNormalize(card.name).includes(catalogNormalize(q)))return false;
+ const el=document.querySelector('[data-catalog-filter="'+where+'"]');
+ return [['muscles',catalogMuscles],['gear',catalogGear]].every(([kind,groups])=>{
+  const selected=el.querySelector('[data-filter-kind="'+kind+'"]').value;
+  if(!selected)return true;
+  const tags=catalogTags(card,groups);
+  return selected==='unknown'?!tags.length:tags.includes(selected);
+ });
+}
+for(const [where,render] of [['picker',renderPicker],['shared',renderSharedLibrary],['personal',renderLibrary]]){
+ const el=document.querySelector('[data-catalog-filter="'+where+'"]');
+ el.innerHTML=[['muscles',catalogMuscles,'Группа мышц','Все группы'],['gear',catalogGear,'Оборудование','Любое']].map(([key,options,label,all])=>
+ '<label>'+label+'<select aria-label="'+label+'" data-filter-kind="'+key+'"><option value="">'+all+'</option>'+
+ options.map(([value,name])=>'<option value="'+value+'">'+name+'</option>').join('')+'<option value="unknown">Не указано</option></select></label>').join('');
+ el.addEventListener('change',render);
+}
+const starterPlans=[
+ {name:'Всё тело',rows:[['Жим ногами, узкая постановка стопы по центру платформы',2,'10'],['Тяга вертикального блока',2,'10'],['Жим гантелей лёжа',2,'10'],['Планка на предплечьях',2,'20 сек']]},
+ {name:'Ноги и ягодицы',rows:[['Жим ногами, узкая постановка стопы по центру платформы',2,'10'],['Ягодичный мост со штангой',2,'10'],['Сгибание ног сидя в тренажере',2,'12']]},
+ {name:'Верх тела',rows:[['Тяга вертикального блока',2,'10'],['Жим от груди в тренажёре',2,'10'],['Подъём гантелей в стороны',2,'12']]}
+];
+const starterDialog=$('#starterDialog'), starterDate=$('#starterDate'), starterSelection=$('#starterSelection');
+function starterDetails(){
+ const plan=starterPlans[+starterSelection.value], p=$('#starterStatus');
+ const rows=db.days[starterDate.value]||[];
+ $('#starterPreview').innerHTML=plan.rows.map(([name,sets,reps])=>'<li>'+esc(name)+' <span class="muted">· '+sets+' × '+esc(reps)+'</span></li>').join('');
+ const names=new Set(rows.map(r=>catalogNormalize(r.name)));
+ const add=plan.rows.filter(([name])=>!names.has(catalogNormalize(name))).length;
+ $('#starterApply').textContent=rows.length?'Добавить к текущей':'Добавить на эту дату';
+ $('#starterApply').disabled=!starterDate.value||!add;
+ p.textContent=rows.length?(add?'На эту дату уже есть тренировка. Существующие упражнения и отметки останутся, совпадающие упражнения не дублируются.':'Все упражнения этого плана уже есть на эту дату.'):'Можно изменить подходы и повторы после добавления.';
+}
+starterSelection.innerHTML=starterPlans.map((plan,i)=>'<option value="'+i+'">'+esc(plan.name)+'</option>').join('');
+$('#openStarter').onclick=()=>{
+ starterDate.value=$('#day').value||localDate();starterSelection.value='0';
+ starterDetails();starterDialog.showModal();
+};
+starterDate.onchange=starterSelection.onchange=starterDetails;
+$('#starterForm').onsubmit=e=>{
+ e.preventDefault();
+ const date=starterDate.value, plan=starterPlans[+starterSelection.value];
+ if(!date||!plan||!starterDate.validity.valid)return;
+ const existing=db.days[date], used=new Set((existing||[]).map(r=>catalogNormalize(r.name)));
+ const rows=plan.rows.filter(([name])=>!used.has(catalogNormalize(name))).map(([name,sets,reps])=>{
+  const card=SHARED_LIBRARY.find(row=>catalogNormalize(name)===catalogNormalize(row.name));
+  return {id:uid(),name:card?.name||name,category:'Силовая',photo:card?.photo||'',notes:card?.notes||'',sets,reps,weight:'',done:false,
+   setDetails:Array.from({length:sets},()=>({reps,weight:'',done:false}))};
+ });
+ if(!rows.length){starterDetails();return;}
+ db.days[date]=[...(existing||[]),...rows];
+ if(!save()){if(existing)db.days[date]=existing;else delete db.days[date];$('#starterStatus').textContent='Не удалось сохранить. Прежняя тренировка не изменилась.';return;}
+ starterDialog.close();$('#day').value=date;switchTab('today');
+ $('#exercises').scrollIntoView({block:'start'});toast('Готовая тренировка добавлена');
+};
+
 function renderPicker(){
- let q=norm($('#librarySearchToday').value),items=[...db.library,...SHARED_LIBRARY.filter(x=>!db.library.some(y=>norm(y.name)===norm(x.name)))].filter(x=>norm(x.name).includes(q));
+ let q=norm($('#librarySearchToday').value),items=[...db.library,...SHARED_LIBRARY.filter(x=>!db.library.some(y=>norm(y.name)===norm(x.name)))].filter(x=>catalogMatch(x,q,'picker'));
  $('#libraryPicker').innerHTML=items.length?items.map(x=>`<div class="library-item">${WorkoutPhotos.markup(x.photo)}<div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)}</div></div><button class="small" data-pick="${x.id}">+ Добавить</button></div>`).join(''):'<p class="muted">Пока ничего не найдено.</p>';
 }
 $('#librarySearchToday').addEventListener('input',renderPicker);
 $('#libraryPicker').onclick=e=>{if(e.target.dataset.pick)addFromLibrary(e.target.dataset.pick)};
-function renderSharedLibrary(){let q=norm($('#sharedSearch').value);let items=SHARED_LIBRARY.filter(x=>norm(x.name).includes(q));$('#sharedLibraryList').innerHTML=items.map(x=>`<div class="library-item">${WorkoutPhotos.markup(x.photo)}<div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)} · ${esc(x.notes)}</div></div><button class="small" data-shared-add="${x.id}">+ В день</button></div>`).join('')||'<p class="muted">Ничего не найдено</p>';}
+function renderSharedLibrary(){let q=norm($('#sharedSearch').value);let items=SHARED_LIBRARY.filter(x=>catalogMatch(x,q,'shared'));$('#sharedLibraryList').innerHTML=items.map(x=>`<div class="library-item">${WorkoutPhotos.markup(x.photo)}<div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)} · ${esc(x.notes)}</div></div><button class="small" data-shared-add="${x.id}">+ В день</button></div>`).join('')||'<p class="muted">Ничего не найдено</p>';}
 $('#sharedSearch').addEventListener('input',renderSharedLibrary);$('#sharedLibraryList').onclick=e=>{if(e.target.dataset.sharedAdd){addFromLibrary(e.target.dataset.sharedAdd);switchTab('today')}};
 function renderLibrary(){
- let q=norm($('#librarySearch').value),items=db.library.filter(x=>norm(x.name).includes(q));
+ let q=norm($('#librarySearch').value),items=db.library.filter(x=>catalogMatch(x,q,'personal'));
  $('#libraryList').innerHTML=items.length?items.map(x=>`<div class="library-item">${WorkoutPhotos.markup(x.photo)}<div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)}</div></div><div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" class="secondary small" data-libedit="${esc(x.id)}">Изменить</button><button type="button" class="danger small" data-libdelete="${esc(x.id)}">Удалить</button><button type="button" class="small" data-libadd="${esc(x.id)}">+ В день</button></div></div>`).join(''):'<p class="muted">Пока нет упражнений.</p>';
 }
 $('#librarySearch').addEventListener('input',renderLibrary);
