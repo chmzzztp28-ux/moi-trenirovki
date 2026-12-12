@@ -43,6 +43,12 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 #trainingDaysCard[data-mood=planned] #trainingMoodIcon{background:#f8ecd4}
 #trainingDaysCard[data-mood=missed] #trainingMoodIcon{background:#eee9f0}
 .creator-credit{text-align:center;margin:24px 0 0;padding:13px 10px 0;border-top:1px solid #e8ded3;color:#6b5c53;font-size:.81rem}.creator-credit b{color:#523d32;letter-spacing:.08em}
+#summaryPeriods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:12px;padding:4px;background:#f0e5db;border-radius:12px}
+#summaryPeriods button{min-width:0;padding:7px 3px;border-radius:9px;min-height:38px;font-size:.81rem}
+#summaryPeriods button[aria-pressed=true]{background:#684e40;color:#fff}
+#weekDays.summary-year{grid-template-columns:repeat(3,minmax(0,1fr))}
+#weekDays.summary-year button{min-height:50px;overflow-wrap:anywhere;line-height:1.15}
+#weekDays.summary-year b{font-size:.72rem}
 </style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
 <section id="today"><div class="panel"><div id="trainingDaysCard" aria-labelledby="trainingDaysLabel"><strong id="trainingDaysNumber" aria-live="polite" aria-describedby="trainingDaysLabel">0</strong><div id="trainingDaysInfo"><b id="trainingDaysLabel">Дней с тренировками</b><div id="trainingDaysCaption">За всё время · день с хотя бы одним отмеченным подходом</div><span id="trainingMoodText" role="status"></span></div><span id="trainingMoodIcon" aria-hidden="true"></span></div><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
@@ -55,16 +61,19 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <div class="cal-legend"><span><i class="cal-done" aria-hidden="true">✓</i> Выполнена</span><span><i class="cal-part" aria-hidden="true">◐</i> Частично</span><span><i class="cal-plan" aria-hidden="true">●</i> Запланирована</span><span><i class="cal-open" aria-hidden="true">○</i> Без отметок</span></div>
 <p class="muted cal-note">Нажми на дату, чтобы открыть этот день.</p>
 </div><h3 class="hist-list-title">Все сохранённые тренировки</h3><div id="historyList"></div></div></section>
-<section id="progress" class="hidden"><div class="panel" id="weekSummary" aria-labelledby="weekTitle"><h2 id="weekTitle">Итоги за неделю</h2>
+<section id="progress" class="hidden"><div class="panel" id="weekSummary" aria-labelledby="weekTitle"><h2 id="weekTitle">Итоги тренировок</h2>
+<div id="summaryPeriods" role="group" aria-label="Период для итогов">
+<button type="button" class="secondary" data-summary-mode="week" aria-pressed="true">Неделя</button><button type="button" class="secondary" data-summary-mode="month" aria-pressed="false">Месяц</button><button type="button" class="secondary" data-summary-mode="year" aria-pressed="false">Год</button>
+</div>
 <div class="cal-head"><button type="button" class="secondary" id="weekPrev" aria-label="Предыдущая неделя">‹</button><b id="weekRange" aria-live="polite"></b><button type="button" class="secondary" id="weekNext" aria-label="Следующая неделя">›</button></div>
 <div class="week-stats">
 <div class="week-stat"><strong id="weekActive">0</strong><span>Дней с отметками</span></div>
 <div class="week-stat"><strong id="weekCompleted">0</strong><span>Тренировок завершено</span></div>
 <div class="week-stat"><strong id="weekSets">0</strong><span>Подходов отмечено</span></div>
 </div>
-<div class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+<div id="summaryWeekdays" class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
 <div class="cal-grid" id="weekDays" role="group" aria-labelledby="weekRange"></div>
-<div class="cal-legend"><span><i class="cal-done" aria-hidden="true">✓</i> Выполнена</span><span><i class="cal-part" aria-hidden="true">◐</i> Частично</span><span><i class="cal-plan" aria-hidden="true">●</i> Запланирована</span><span><i class="cal-open" aria-hidden="true">○</i> Без отметок</span></div>
+<div id="summaryLegend" class="cal-legend"><span><i class="cal-done" aria-hidden="true">✓</i> Выполнена</span><span><i class="cal-part" aria-hidden="true">◐</i> Частично</span><span><i class="cal-plan" aria-hidden="true">●</i> Запланирована</span><span><i class="cal-open" aria-hidden="true">○</i> Без отметок</span></div>
 <p class="muted" id="weekNote"></p>
 </div><div class="panel"><h2>Рабочие веса</h2>
 <p class="foot">Каждая точка показывает самый тяжёлый отмеченный подход за дату. Неотмеченные подходы не учитываются.</p>
@@ -858,43 +867,91 @@ function buildProgress(){
  }
  return indexed;
 }
-let weeklyOffset=0;
+let summaryMode='week',summaryAnchor=null;
+const summaryNav={week:['Предыдущая неделя','Следующая неделя'],month:['Предыдущий месяц','Следующий месяц'],year:['Предыдущий год','Следующий год']};
 const weekShortDate=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'});
 const weekEndDate=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+const summaryMonthName=new Intl.DateTimeFormat('ru-RU',{month:'long'});
 function weeklyDateKey(d){
  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
-function renderWeeklySummary(){
- const today=localDate(),[y,m,d]=today.split('-').map(Number);
- const now=new Date(y,m-1,d,12), mondayOffset=(now.getDay()+6)%7;
- const start=d-mondayOffset+weeklyOffset*7, first=new Date(y,m-1,start,12), last=new Date(y,m-1,start+6,12);
+function summaryDate(y,m,d){return new Date(y,m,d,12);}
+function summaryAddDays(d,n){return summaryDate(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function summaryBounds(today){
+ const [ty,tm,td]=today.split('-').map(Number), anchor=summaryAnchor||summaryDate(ty,tm-1,td);
+ const y=anchor.getFullYear(),m=anchor.getMonth();
+ if(summaryMode==='year')return [summaryDate(y,0,1),summaryDate(y+1,0,1)];
+ if(summaryMode==='month')return [summaryDate(y,m,1),summaryDate(y,m+1,1)];
+ const first=summaryAddDays(anchor,-((anchor.getDay()+6)%7));
+ return [first,summaryAddDays(first,7)];
+}
+function summaryCaps(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function renderTrainingSummary(){
+ const today=localDate(),[first,end]=summaryBounds(today),last=summaryAddDays(end,-1);
+ const isYear=summaryMode==='year', monthMode=summaryMode==='month';
  const left=(first.getFullYear()===last.getFullYear()?weekShortDate:weekEndDate).format(first);
- $('#weekRange').textContent=left+' – '+weekEndDate.format(last);
- let days=0, completed=0, sets=0, scheduled=0, markup='';
- for(let i=0;i<7;i++){
-  const date=new Date(y,m-1,start+i,12),key=weeklyDateKey(date),rows=db.days[key]||[];
+ $('#weekRange').textContent=isYear?String(first.getFullYear()):monthMode?
+  summaryCaps(calendarMonthFormat.format(first).replace(/\s*г\.$/,'')):left+' – '+weekEndDate.format(last);
+ $('#weekPrev').setAttribute('aria-label',summaryNav[summaryMode][0]);
+ $('#weekNext').setAttribute('aria-label',summaryNav[summaryMode][1]);
+ for(const b of $('#summaryPeriods').querySelectorAll('button')){
+  const selected=b.dataset.summaryMode===summaryMode;
+  b.setAttribute('aria-pressed',String(selected));
+ }
+ let days=0, completed=0, sets=0, scheduled=0;
+ const months=Array(12).fill(0);
+ let markup=monthMode?'<span aria-hidden="true"></span>'.repeat((first.getDay()+6)%7):'';
+ for(let date=first;date<end;date=summaryAddDays(date,1)){
+  const key=weeklyDateKey(date),rows=db.days[key]||[];
   const [style,symbol,status]=key>today&&rows.length?['cal-plan','●','Запланирована']:calendarStatus(rows,key,today);
   if(style==='cal-plan')scheduled++;
   if(key<=today){
    let marked=0;
    for(const row of rows){for(const set of (row.setDetails||[])){if(set.done)marked++;}}
-   if(marked)days++;
+   if(marked){days++;months[date.getMonth()]++;}
    if(style==='cal-done')completed++;
    sets+=marked;
   }
-  markup+=`<button type="button" class="${style}" data-week-date="${key}" aria-label="${esc(calendarDayFormat.format(date)+': '+status)}" ${key===today?'aria-current="date"':''}><span>${date.getDate()}</span><span class="cal-dot" aria-hidden="true">${symbol}</span></button>`;
+  if(!isYear)markup+=`<button type="button" class="${style}" data-week-date="${key}" aria-label="${esc(calendarDayFormat.format(date)+': '+status)}" ${key===today?'aria-current="date"':''}><span>${date.getDate()}</span><span class="cal-dot" aria-hidden="true">${symbol}</span></button>`;
  }
- $('#weekActive').textContent=days;
- $('#weekCompleted').textContent=completed;
- $('#weekSets').textContent=sets;
- $('#weekDays').innerHTML=markup;
- $('#weekNote').textContent=(!days?'За эту неделю пока нет отмеченных подходов. ':'')+(scheduled?'Запланировано дней: '+scheduled+'. ':'')+'Нажми на дату, чтобы открыть этот день.';
+ if(isYear)markup=months.map((count,i)=>{
+  const d=summaryDate(first.getFullYear(),i,1), name=summaryCaps(summaryMonthName.format(d));
+  return `<button type="button" class="${count?'cal-done':''}" data-summary-month="${weeklyDateKey(d)}" aria-label="${name}: ${count} дней с отметками"><span>${name}</span><b>${count} дн.</b></button>`;
+ }).join('');
+ const grid=$('#weekDays');
+ grid.classList.toggle('summary-year',isYear);
+ $('#summaryWeekdays').hidden=isYear;
+ $('#summaryLegend').hidden=isYear;
+ $('#weekActive').textContent=trainingDaysNumberFormat.format(days);
+ $('#weekCompleted').textContent=trainingDaysNumberFormat.format(completed);
+ $('#weekSets').textContent=trainingDaysNumberFormat.format(sets);
+ grid.innerHTML=markup;
+ $('#weekNote').textContent=(!days?'За этот период пока нет отмеченных подходов. ':'')+
+  (scheduled?'Запланировано дней: '+scheduled+'. ':'')+
+  (isYear?'Нажми на месяц, чтобы увидеть его дни.':'Нажми на дату, чтобы открыть этот день.');
 }
-$('#weekPrev').onclick=()=>{weeklyOffset--;renderWeeklySummary();};
-$('#weekNext').onclick=()=>{weeklyOffset++;renderWeeklySummary();};
-$('#weekDays').onclick=e=>openHistoryDay(e.target.closest('[data-week-date]')?.dataset.weekDate);
+function moveTrainingSummary(step){
+ const [first]=summaryBounds(localDate()),y=first.getFullYear(),m=first.getMonth();
+ const newAnchor=summaryMode==='year'?summaryDate(y+step,0,1):summaryMode==='month'?summaryDate(y,m+step,1):summaryAddDays(first,step*7);
+ if(newAnchor.getFullYear()<101||newAnchor.getFullYear()>9998)return;
+ summaryAnchor=newAnchor;renderTrainingSummary();
+}
+$('#summaryPeriods').onclick=e=>{
+ const mode=e.target.closest('[data-summary-mode]')?.dataset.summaryMode;
+ if(mode&&mode!==summaryMode){summaryMode=mode;renderTrainingSummary();}
+};
+$('#weekPrev').onclick=()=>moveTrainingSummary(-1);
+$('#weekNext').onclick=()=>moveTrainingSummary(1);
+$('#weekDays').onclick=e=>{
+ const el=e.target.closest('button');
+ if(el?.dataset.summaryMonth){
+  const [y,m]=el.dataset.summaryMonth.split('-').map(Number);
+  summaryAnchor=summaryDate(y,m-1,1);summaryMode='month';renderTrainingSummary();
+  $('#summaryPeriods [data-summary-mode="month"]').focus();
+ }else openHistoryDay(el?.dataset.weekDate);
+};
 function openProgress(){
- renderWeeklySummary();
+ renderTrainingSummary();
  const preferred=progressExercise.value;
  progressIndex=buildProgress();
  const choices=[...progressIndex].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru'));
