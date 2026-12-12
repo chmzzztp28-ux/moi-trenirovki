@@ -10,9 +10,13 @@ details{margin-top:10px}summary{cursor:pointer;color:#796454;font-size:14px}
 .day-actions,.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 dialog{max-width:min(100% - 24px,490px);width:100%;max-height:85dvh;overflow:auto;background:#fffaf5;color:#352c29;border:1px solid #e8ded3;border-radius:20px;padding:20px}
 dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21px;height:21px;flex-shrink:0}.hide-when-empty[hidden],#undoDay[hidden]{display:none}
-#body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
-<section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><div id="exercises"></div></div><div class="panel"><h2>Шаблоны тренировок</h2><p id="templateDate" class="foot"></p><div id="templateList"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
+#body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}.template-group{padding:10px 0;border-top:1px solid #e8dbd1}.template-group h3{margin:0 0 8px;color:#614638;font-size:1.04rem}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
+<section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
 <section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyList"></div></div></section>
+<section id="templates" class="hidden"><div class="panel"><h2>Шаблоны тренировок</h2>
+<label for="templateTargetDate">Дата тренировки</label><input id="templateTargetDate" type="date">
+<p class="foot">Выбери дату, затем нужный шаблон. Чтобы создать шаблон, открой сохранённую тренировку и нажми «Сохранить как шаблон».</p>
+<div id="templateList"></div></div></section>
 <section id="body" class="hidden">
  <div class="panel"><h2>Мои параметры</h2><form id="bodyForm">
  <label for="measureDate">Дата измерения</label><input id="measureDate" type="date" name="date" required>
@@ -36,6 +40,7 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <section id="settings" class="hidden"><div class="panel"><h2>Резервная копия</h2><p class="foot">Данные хранятся в браузере на этом устройстве. При очистке данных сайта они могут исчезнуть. Регулярно сохраняй резервную копию.</p><button id="export">Скачать копию JSON</button><label>Восстановить из копии</label><input id="import" type="file" accept="application/json,.json"><p class="foot">Импорт заменит текущие записи. Фото упражнений также входят в резервную копию.</p></div><div class="panel"><details><summary>Вход администратора библиотеки</summary><p class="foot">Вход нужен только тому, кто публикует карточки. Обычным пользователям аккаунт не нужен.</p><form id="cloudLogin"><label for="cloudEmail">Почта администратора</label><input id="cloudEmail" name="email" type="email" autocomplete="username" required><label for="cloudPassword">Пароль администратора приложения</label><input id="cloudPassword" name="password" type="password" autocomplete="current-password" required><button style="margin-top:10px">Войти</button></form><div id="cloudAdmin" hidden><label class="row"><input id="cloudAuto" type="checkbox" class="check"> Публиковать новые названия, категории и выбранные фото для всех, у кого есть ссылка</label><p class="foot">Старые фото и личный дневник не публикуются. Загружай только фото, которыми можно поделиться.</p><button id="cloudRetry" class="small" hidden>Повторить отправку</button> <button id="cloudLogout" class="secondary small">Выйти</button></div><p class="foot" id="cloudStatus" aria-live="polite"></p></details></div><div class="panel"><h2>Установка на iPhone</h2><p class="foot">Открой опубликованный сайт в Safari → Поделиться → На экран «Домой». Для работы без интернета один раз открой приложение при наличии сети.</p></div></section></main>
 <dialog id="templateEditor" aria-labelledby="templateEditorTitle"><form id="templateForm"><h2 id="templateEditorTitle">Сохранить тренировку как шаблон</h2>
 <label for="templateName">Название шаблона</label><input id="templateName" name="name" maxlength="64" required placeholder="Например, Ноги">
+<label for="templateGroup">Блок</label><select id="templateGroup" name="group"><option value="">Без раздела</option><option value="arms">Руки</option><option value="legs">Ноги</option><option value="glutes">Ягодицы</option></select>
 <p class="foot" role="status" id="templateError"></p><div class="editor-actions"><button type="submit">Сохранить шаблон</button><button type="button" class="secondary" data-close-editor>Отмена</button></div></form></dialog><dialog id="copyWorkoutDialog" aria-labelledby="copyWorkoutTitle"><form id="copyWorkoutForm">
 <h2 id="copyWorkoutTitle">Копировать тренировку</h2><p id="copyWorkoutSource" class="foot"></p>
 <label for="copyWorkoutDate">На какую дату?</label><input id="copyWorkoutDate" name="date" type="date" required>
@@ -64,7 +69,6 @@ function migrate(){
 }
 let deletedWorkout=null, moveFrom='', exerciseToEdit=null;
 function renderDay(){
- renderTemplates();
  const arr=entries(),completed=arr.filter(x=>x.setDetails?.every(s=>s.done)).length;
  $('#dayActions').hidden=!arr.length;$('#undoDay').hidden=!deletedWorkout;
  $('#dayProgress').textContent=`${completed} из ${arr.length} выполнено`;
@@ -144,37 +148,46 @@ function validTemplate(t){
 function templateRowsCopy(rows){
  return rows.map(row=>({...row,id:uid(),done:false,setDetails:row.setDetails.map(set=>({...set,done:false}))}));
 }
+const templateGroups=[['arms','Руки'],['legs','Ноги'],['glutes','Ягодицы'],['','Без раздела']];
+function templateGroupOf(t){
+ if(t.group!==undefined)return templateGroups.some(([key])=>key===t.group)?t.group:'';
+ const named=templateGroups.find(([key,label])=>key&&norm(label)===norm(t.name));
+ return named?.[0]||'';
+}
 function renderTemplates(){
- const date=$('#day').value;
- $('#templateDate').textContent=date?'Шаблон добавится на '+date.split('-').reverse().join('.')+'.':'Сначала выбери дату тренировки.';
- $('#templateList').innerHTML=db.templates.map(t=>'<div class="exercise template-card"><b>'+esc(t.name)+'</b><p class="foot template-summary">'+esc(t.rows.map(row=>row.name).join(' · '))+'</p><div class="row template-actions"><button type="button" class="small" data-template-add="'+esc(t.id)+'">Добавить в день</button><button type="button" class="secondary small" data-template-rename="'+esc(t.id)+'">Переименовать</button><button type="button" class="danger small" data-template-delete="'+esc(t.id)+'">Удалить</button></div></div>').join('')||'<p class="muted">Шаблонов пока нет. Открой сохранённую тренировку и нажми «Сохранить как шаблон».</p>';
+ const markup=t=>'<div class="exercise template-card"><b>'+esc(t.name)+'</b><p class="foot template-summary">'+esc(t.rows.map(row=>row.name).join(' · '))+'</p><div class="row template-actions"><button type="button" class="small" data-template-add="'+esc(t.id)+'">Добавить на эту дату</button><button type="button" class="secondary small" data-template-rename="'+esc(t.id)+'">Изменить</button><button type="button" class="danger small" data-template-delete="'+esc(t.id)+'">Удалить</button></div></div>';
+ $('#templateList').innerHTML=templateGroups.map(([key,label])=>{
+  const cards=db.templates.filter(t=>templateGroupOf(t)===key);
+  if(!key&&!cards.length)return '';
+  return '<div class="template-group" data-group="'+key+'"><h3>'+label+'</h3>'+(cards.map(markup).join('')||'<p class="foot">Пока нет шаблонов.</p>')+'</div>';
+ }).join('');
 }
 let templateSource='', templateRename=null;
 function openTemplateEditor(t=null){
  templateRename=t;templateSource=$('#day').value;
- $('#templateEditorTitle').textContent=t?'Переименовать шаблон':'Сохранить тренировку как шаблон';
- $('#templateName').value=t?.name||'';
+ $('#templateEditorTitle').textContent=t?'Изменить шаблон':'Сохранить тренировку как шаблон';
+ $('#templateName').value=t?.name||'';$('#templateGroup').value=t?templateGroupOf(t):'';
  $('#templateError').textContent='';
  $('#templateEditor').showModal();
 }
 $('#saveTemplate').onclick=()=>{if(entries().length)openTemplateEditor()};
 $('#templateForm').onsubmit=e=>{
  e.preventDefault();
- const name=$('#templateName').value.trim(),target=templateRename;
+ const name=$('#templateName').value.trim(),group=$('#templateGroup').value,target=templateRename;
  const old=db.templates,error=$('#templateError');
  if(!name){error.textContent='Введи название шаблона.';return;}
- if(old.some(t=>t!==target&&norm(t.name)===norm(name))){error.textContent='Шаблон с таким названием уже есть.';return;}
+ if(old.some(t=>t!==target&&templateGroupOf(t)===group&&norm(t.name)===norm(name))){error.textContent='В этом блоке уже есть шаблон с таким названием.';return;}
  if(target){
   if(!old.includes(target))return;
-  db.templates=old.map(t=>t===target?{...t,name}:t);
+  db.templates=old.map(t=>t===target?{...t,name,group}:t);
  }else{
   const rows=db.days[templateSource];
   if(!rows?.length){error.textContent='Исходная тренировка не найдена.';return;}
-  db.templates=[...old,{id:uid(),name,rows:templateRowsCopy(rows)}];
+  db.templates=[...old,{id:uid(),name,group,rows:templateRowsCopy(rows)}];
  }
  if(!save()){db.templates=old;error.textContent='Не удалось сохранить шаблон.';return;}
  $('#templateEditor').close();renderTemplates();
- toast(target?'Название сохранено':'Шаблон сохранён');
+ toast(target?'Шаблон обновлён':'Шаблон сохранён');
 };
 $('#templateList').onclick=e=>{
  const b=e.target.closest('button');
@@ -189,13 +202,13 @@ $('#templateList').onclick=e=>{
   if(!save()){db.templates=old;return;}
   renderTemplates();toast('Шаблон удалён');return;
  }
- const date=$('#day').value;
- if(!date){toast('Выбери дату тренировки');return;}
+ const date=$('#templateTargetDate').value;
+ if(!date){toast('Выбери дату тренировки');$('#templateTargetDate').focus();return;}
  const old=db.days[date];
  if(old?.length&&!confirm('На выбранную дату уже есть тренировка. Добавить упражнения из шаблона к тому, что там есть?'))return;
  db.days[date]=[...(old||[]),...templateRowsCopy(t.rows)];
  if(!save()){if(old)db.days[date]=old;else delete db.days[date];return;}
- renderDay();renderPicker();toast('Шаблон добавлен в тренировку');
+ $('#day').value=date;switchTab('today');toast('Шаблон добавлен в тренировку');
  $('#day').scrollIntoView({block:'start'});
 };
 async function compactTemplatePhotos(state){
@@ -479,7 +492,7 @@ $('#measurements').onclick=e=>{
  if(measureBeingEdited===row)resetMeasure();
  renderBody();toast('Замер удалён');
 };
-function switchTab(tab){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='today'){renderDay();renderPicker()}if(tab==='library'){renderLibrary();renderSharedLibrary()}if(tab==='history')renderHistory();if(tab==='body')renderBody()}document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('#export').onclick=async()=>{
+function switchTab(tab){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='today'){renderDay();renderPicker()}if(tab==='library'){renderLibrary();renderSharedLibrary()}if(tab==='history')renderHistory();if(tab==='templates'){$('#templateTargetDate').value=$('#day').value||localDate();renderTemplates()}if(tab==='body')renderBody()}document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('#export').onclick=async()=>{
  const b=$('#export');b.disabled=true;
  try{
   const snapshot=await portableWithTemplates(db);
