@@ -53,7 +53,7 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <section id="today"><div class="panel"><div id="trainingDaysCard" aria-labelledby="trainingDaysLabel"><strong id="trainingDaysNumber" aria-live="polite" aria-describedby="trainingDaysLabel">0</strong><div id="trainingDaysInfo"><b id="trainingDaysLabel">Дней с тренировками</b><div id="trainingDaysCaption">За всё время · день с хотя бы одним отмеченным подходом</div><span id="trainingMoodText" role="status"></span></div><span id="trainingMoodIcon" aria-hidden="true"></span></div><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
 <div class="row rest-controls"><label class="row"><input type="checkbox" class="check" id="restAuto"> Автозапуск после подхода</label><label class="row"><input type="checkbox" class="check" id="restSound"> Со звуком</label></div>
-</div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
+</div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div id="newStrength"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div></div></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div><div id="newCardio" hidden></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
 <section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyCalendar" aria-label="Календарь тренировок">
 <div class="cal-head"><button type="button" class="secondary" id="calPrev" aria-label="Предыдущий месяц">‹</button><b id="calMonth" aria-live="polite"></b><button type="button" class="secondary" id="calNext" aria-label="Следующий месяц">›</button></div>
 <div class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
@@ -69,7 +69,7 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <div class="week-stats">
 <div class="week-stat"><strong id="weekActive">0</strong><span>Дней с отметками</span></div>
 <div class="week-stat"><strong id="weekCompleted">0</strong><span>Тренировок завершено</span></div>
-<div class="week-stat"><strong id="weekSets">0</strong><span>Подходов отмечено</span></div>
+<div class="week-stat"><strong id="weekSets">0</strong><span>Подходов отмечено</span></div><div class="week-stat"><strong id="weekCardio">0</strong><span>Минут кардио</span></div>
 </div>
 <div id="summaryWeekdays" class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
 <div class="cal-grid" id="weekDays" role="group" aria-labelledby="weekRange"></div>
@@ -136,6 +136,18 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 const SHARED_LIBRARY=[{"id": "shared-1", "name": "Подтягивания в гравитроне широким хватом", "category": "Силовая", "sets": 3, "reps": "12", "weight": "", "notes": "Установи подходящий противовес, двигайся плавно, не раскачивайся.", "photo": ""}, {"id": "shared-2", "name": "Тяга вертикального блока", "category": "Силовая", "sets": 4, "reps": "12", "weight": "", "notes": "Тяни рукоять к верхней части груди без рывков, контролируй возврат.", "photo": ""}, {"id": "shared-6", "name": "Отжимания широким хватом", "category": "Силовая", "sets": 3, "reps": "10", "weight": "", "notes": "Держи корпус ровным, выбирай посильную амплитуду.", "photo": ""}];const KEY='moi-trenirovki-v1';let db;try{db=JSON.parse(localStorage.getItem(KEY))||{days:{},measurements:[]}}catch{db={days:{},measurements:[]}};db.days ||= {};db.measurements ||= [];db.library ||= [];db.templates=Array.isArray(db.templates)?db.templates.filter(validTemplate):[];
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const localDate=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};$('#day').value=localDate();$('#bodyForm [name=date]').value=localDate();function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2300)}function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Не удалось сохранить запись. Проверь место на устройстве или скачай резервную копию.');return false}return true}function entries(){return db.days[$('#day').value]||[]}function uid(){return Date.now()+Math.random()}
 function norm(s){return String(s||'').trim().toLocaleLowerCase('ru')}
+function isCardio(row){return norm(row?.category)==='кардио'}
+function cardioValue(raw,max){
+ const s=String(raw??'').trim();
+ return /^\d+$/.test(s)&&Number(s)>0&&Number(s)<=max?String(Number(s)):'';
+}
+function cardioFields(row={},i=null){
+ const form=i===null, minutes=form?'name="cardioMinutes"':'data-cardio-minutes="'+i+'"',
+ pulse=form?'name="cardioPulse"':'data-cardio-pulse="'+i+'"';
+ return `<div class="grid2"><label>Время, мин<input aria-label="Время, мин" type="number" min="1" max="1440" step="1" ${minutes} value="${esc(cardioValue(row.cardioMinutes,1440))}" placeholder="Минуты"></label>
+ <label>Ориентир по пульсу, уд/мин<input aria-label="Ориентир по пульсу, уд/мин" type="number" min="1" max="300" step="1" ${pulse} value="${esc(cardioValue(row.cardioPulse??'120',300))}" placeholder="Необязательно"></label></div>
+ <p class="foot">120 уд/мин — пример ориентира, не норма для всех. Можно изменить или оставить поле пустым.</p>`;
+}
 function migrate(){
  let seen=new Set(db.library.map(x=>norm(x.name))),seedLibrary=db.personalLibraryInitialized!==true;
  Object.values(db.days).forEach(arr=>arr.forEach(e=>{
@@ -293,7 +305,7 @@ $('#swapApply').onclick=()=>{
  const rows=db.days[target.day], i=rows?.indexOf(target.old)??-1;
  if(i<0||target.day!==$('#day').value||JSON.stringify(target.old)!==target.snapshot){error.textContent='Упражнение изменилось. Закрой окно и выбери замену заново.';return;}
  const count=Math.max(1,Math.min(50,Math.trunc(+card.sets)||3)),reps=String(card.reps??'');
- const next={id:uid(),name:card.name,category:card.category||'',notes:card.notes||'',photo:card.photo||'',sets:count,reps,weight:'',done:false,
+ const next={...(isCardio(card)?{cardioMinutes:card.cardioMinutes??'',cardioPulse:card.cardioPulse??'120'}:{}),id:uid(),name:card.name,category:card.category||'',notes:card.notes||'',photo:card.photo||'',sets:count,reps,weight:'',done:false,
   setDetails:Array.from({length:count},()=>({reps,weight:'',done:false}))};
  rows[i]=next;
  if(!save()){rows[i]=target.old;error.textContent='Не удалось сохранить. Прежнее упражнение осталось на месте.';return;}
@@ -341,25 +353,36 @@ function renderDay(){
  $('#undoTemplateReplace').hidden=!canUndoTemplateReplace();
  $('#dayProgress').textContent=`${completed} из ${arr.length} выполнено`;
  $('#exercises').innerHTML=arr.length?arr.map((e,i)=>`<div class="exercise">
- <div class="exercise-head"><input class="check" type="checkbox" data-all="${i}" ${e.setDetails.every(s=>s.done)?'checked':''} aria-label="Все подходы выполнены">
- <div style="flex:1"><div class="exercise-title">${esc(e.name)}</div><div class="muted">${esc(e.category)} · ${e.setDetails.length} подх.</div></div>
+ <div class="exercise-head"><input class="check" type="checkbox" data-all="${i}" ${e.setDetails.every(s=>s.done)?'checked':''} aria-label="${isCardio(e)?'Кардио выполнено':'Все подходы выполнены'}">
+ <div style="flex:1"><div class="exercise-title">${esc(e.name)}</div><div class="muted">${esc(e.category)}${isCardio(e)?'':' · '+e.setDetails.length+' подх.'}</div></div>
  <div class="exercise-actions"><button class="secondary small" data-edit="${i}" aria-label="Изменить упражнение">✎</button><button class="danger small" data-del="${i}" aria-label="Удалить упражнение">✕</button></div></div>
  <div class="row swap-actions"><button type="button" class="secondary small" data-swap="${i}">Заменить упражнение</button>${canUndoExerciseSwap(e)?'<button type="button" class="secondary small" data-unswap="'+i+'">Отменить замену упражнения</button>':''}</div>
  ${WorkoutPhotos.markup(e.photo,"Упражнение")}
  ${e.notes?`<p class="muted">${esc(e.notes)}</p>`:''}
- ${lastSessionMarkup(prior.get(norm(e.name)),day)}
+ ${isCardio(e)?cardioFields(e,i):lastSessionMarkup(prior.get(norm(e.name)),day)+setMarkup(e,i)}</div>`).join(''): '<p class="muted">Пока нет упражнений. Выбери из библиотеки или добавь новое.</p>';
+}
+function setMarkup(e,i){return `
  <details open><summary>Подходы: ${e.setDetails.filter(s=>s.done).length} из ${e.setDetails.length} выполнено</summary>
  <div class="muted setrow"><span>✓</span><span>Повторы / время</span><span>Вес, кг</span><span></span></div>
  ${e.setDetails.map((s,j)=>`<div class="setrow"><input class="check" type="checkbox" data-set="${i}:${j}" ${s.done?'checked':''} aria-label="Подход ${j+1}">
  <input aria-label="Повторы подход ${j+1}" data-reps="${i}:${j}" value="${esc(s.reps)}" placeholder="12 / 45 сек">
  <input aria-label="Вес подход ${j+1}" type="number" step="0.5" min="0" data-weight="${i}:${j}" value="${esc(s.weight)}" placeholder="кг">
  <button class="danger small" data-remove-set="${i}:${j}" aria-label="Удалить подход">×</button></div>`).join('')}
- <button class="secondary small" data-add-set="${i}">+ Подход</button></details></div>`).join(''):'<p class="muted">Пока нет упражнений. Выбери из библиотеки или добавь новое.</p>';
+ <button class="secondary small" data-add-set="${i}">+ Подход</button></details>`;
 }
 $('#day').addEventListener('change',()=>{renderDay();renderPicker()});
 $('#exercises').addEventListener('change',e=>{
  const t=e.target, arr=entries();
  const autoRest=t.dataset.set&&t.checked&&restAuto.checked;
+ if(t.dataset.cardioMinutes!==undefined||t.dataset.cardioPulse!==undefined){
+  const minutes=t.dataset.cardioMinutes!==undefined;
+  const row=arr[+(minutes?t.dataset.cardioMinutes:t.dataset.cardioPulse)],field=minutes?'cardioMinutes':'cardioPulse';
+  if(!row||!isCardio(row))return;
+  if(!t.validity.valid){t.reportValidity();t.value=row[field]??(minutes?'':'120');return;}
+  const old=row[field];row[field]=cardioValue(t.value,minutes?1440:300);
+  if(!save()){if(old===undefined)delete row[field];else row[field]=old;t.value=old??(minutes?'':'120');}
+  return;
+ }
  if(t.dataset.all!==undefined){arr[+t.dataset.all].setDetails.forEach(s=>s.done=t.checked)}
  else if(t.dataset.set){let [i,j]=t.dataset.set.split(':').map(Number);arr[i].setDetails[j].done=t.checked}
  else if(t.dataset.reps){let [i,j]=t.dataset.reps.split(':').map(Number);arr[i].setDetails[j].reps=t.value}
@@ -586,7 +609,7 @@ function addFromLibrary(id){
  let previous=Object.entries(db.days).filter(([date])=>date<d).sort((a,b)=>b[0].localeCompare(a[0])).flatMap(([,a])=>a).find(e=>norm(e.name)===norm(b.name));
  let setDetails=previous?.setDetails?.map(s=>({reps:s.reps,weight:s.weight,done:false}))||
  Array.from({length:+b.sets||3},()=>({reps:b.reps||'',weight:String(b.weight||''),done:false}));
- db.days[d].push({id:uid(),name:b.name,category:b.category,notes:b.notes,photo:b.photo,setDetails,sets:setDetails.length,reps:b.reps,weight:b.weight,done:false});
+ db.days[d].push({...(isCardio(b)?{cardioMinutes:previous?.cardioMinutes??b.cardioMinutes??'',cardioPulse:previous?.cardioPulse??b.cardioPulse??'120'}:{}),id:uid(),name:b.name,category:b.category,notes:b.notes,photo:b.photo,setDetails,sets:setDetails.length,reps:b.reps,weight:b.weight,done:false});
  save();renderDay();toast('Добавлено из библиотеки')
 }
 function renderPicker(){
@@ -616,6 +639,16 @@ $('#libraryList').onclick=e=>{
  if(!save()){db.library.splice(i,0,card);return}
  renderLibrary();renderPicker();toast('Карточка удалена из моей библиотеки');
 };
+const exerciseForm=$('#exerciseForm');
+$('#newCardio').innerHTML=cardioFields();
+function updateNewExerciseFields(){
+ const cardio=isCardio({category:exerciseForm.elements.category.value});
+ for(const [sel,show] of [['#newCardio',cardio],['#newStrength',!cardio]]){
+  const section=$(sel);section.hidden=!show;section.querySelectorAll('input').forEach(input=>input.disabled=!show);
+ }
+}
+exerciseForm.elements.category.addEventListener('change',updateNewExerciseFields);
+updateNewExerciseFields();
 $('#exerciseForm').addEventListener('submit',async e=>{
  e.preventDefault();let f=e.target,v=new FormData(f),button=f.querySelector('button[type=submit]'),d=$('#day').value;
  let name=String(v.get('name')).trim();
@@ -626,13 +659,14 @@ $('#exerciseForm').addEventListener('submit',async e=>{
   const photo=file?await WorkoutPhotos.put(await WorkoutPhotos.optimize(file)):'';
   const count=+v.get('sets')||1,reps=String(v.get('reps')||''),weight=String(v.get('weight')||'');
   const old=db.library.find(x=>norm(x.name)===norm(name)), oldData=old&&{...old};
-  const b={name,sets:count,reps,weight,category:v.get('category'),notes:v.get('notes'),photo:photo||old?.photo||''};
+  const category=v.get('category'),cardio=isCardio({category});
+  const b={...(cardio?{cardioMinutes:cardioValue(v.get('cardioMinutes'),1440),cardioPulse:cardioValue(v.get('cardioPulse'),300)}:{}),name,sets:count,reps,weight,category,notes:v.get('notes'),photo:photo||old?.photo||''};
   const added=old||{id:uid(),...b};
   if(old)Object.assign(old,b);else db.library.push(added);
   const day=db.days[d]||=([]);
   day.push({id:uid(),...b,setDetails:Array.from({length:count},()=>({reps,weight,done:false})),done:false});
   if(!save()){day.pop();if(old)Object.assign(old,oldData);else db.library.pop();return}
-  f.reset();f.elements.sets.value=3;renderDay();renderPicker();toast('Добавлено в день и библиотеку');
+  f.reset();updateNewExerciseFields();f.elements.sets.value=3;renderDay();renderPicker();toast('Добавлено в день и библиотеку');
   document.dispatchEvent(new CustomEvent('workout:added',{detail:{name:b.name,category:b.category,photo:photo}}));
  }catch(err){toast(err.message||'Не удалось сохранить фото. Попробуй ещё раз.')}
  finally{button.disabled=false}
@@ -854,7 +888,7 @@ function buildProgress(){
  for(const date of dates){
   for(const row of db.days[date]){
    const key=norm(row.name);
-   if(!key)continue;
+   if(!key||isCardio(row))continue;
    for(const set of row.setDetails||[]){
     if(!set?.done)continue;
     const value=readWorkingWeight(set.weight);
@@ -898,7 +932,7 @@ function renderTrainingSummary(){
   const selected=b.dataset.summaryMode===summaryMode;
   b.setAttribute('aria-pressed',String(selected));
  }
- let days=0, completed=0, sets=0, scheduled=0;
+ let days=0, completed=0, sets=0, scheduled=0, cardioMinutes=0;
  const months=Array(12).fill(0);
  let markup=monthMode?'<span aria-hidden="true"></span>'.repeat((first.getDay()+6)%7):'';
  for(let date=first;date<end;date=summaryAddDays(date,1)){
@@ -907,10 +941,16 @@ function renderTrainingSummary(){
   if(style==='cal-plan')scheduled++;
   if(key<=today){
    let marked=0;
-   for(const row of rows){for(const set of (row.setDetails||[])){if(set.done)marked++;}}
+   for(const row of rows){
+    const details=(row.setDetails||[]), done=details.filter(set=>set?.done).length;
+    marked+=done;
+    if(isCardio(row)){
+     if(done&&done===details.length)cardioMinutes+=Number(cardioValue(row.cardioMinutes,1440));
+    }else sets+=done;
+   }
    if(marked){days++;months[date.getMonth()]++;}
    if(style==='cal-done')completed++;
-   sets+=marked;
+
   }
   if(!isYear)markup+=`<button type="button" class="${style}" data-week-date="${key}" aria-label="${esc(calendarDayFormat.format(date)+': '+status)}" ${key===today?'aria-current="date"':''}><span>${date.getDate()}</span><span class="cal-dot" aria-hidden="true">${symbol}</span></button>`;
  }
@@ -925,8 +965,9 @@ function renderTrainingSummary(){
  $('#weekActive').textContent=trainingDaysNumberFormat.format(days);
  $('#weekCompleted').textContent=trainingDaysNumberFormat.format(completed);
  $('#weekSets').textContent=trainingDaysNumberFormat.format(sets);
+ $('#weekCardio').textContent=trainingDaysNumberFormat.format(cardioMinutes);
  grid.innerHTML=markup;
- $('#weekNote').textContent=(!days?'За этот период пока нет отмеченных подходов. ':'')+
+ $('#weekNote').textContent=(!days?'За этот период пока нет выполненных упражнений. ':'')+
   (scheduled?'Запланировано дней: '+scheduled+'. ':'')+
   (isYear?'Нажми на месяц, чтобы увидеть его дни.':'Нажми на дату, чтобы открыть этот день.');
 }
