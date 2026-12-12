@@ -26,6 +26,12 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 .cal-legend{display:flex;gap:5px 9px;flex-wrap:wrap;font-size:.72rem;color:#51443d;margin-top:8px}
 .cal-legend span{display:inline-flex;align-items:center;gap:4px}.cal-legend i{font-style:normal;padding:1px 5px;border-radius:4px;font-weight:700}
 .cal-note{margin:8px 0 0}.hist-list-title{margin:0 0 6px;font-size:.97rem}
+#weekSummary .cal-head{margin:0 0 10px}
+.week-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+.week-stat{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:8px 3px;border-radius:10px;background:#f3e9e1;min-width:0}
+.week-stat strong{font-size:1.15rem;font-variant-numeric:tabular-nums}.week-stat span{font-size:.72rem;line-height:1.15;color:#5a483d;margin-top:3px}
+#weekDays button{font-size:.77rem;gap:2px;min-height:44px}
+#weekNote{margin:9px 0 0}
 </style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
 <section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
@@ -38,7 +44,18 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <div class="cal-legend"><span><i class="cal-done" aria-hidden="true">✓</i> Выполнена</span><span><i class="cal-part" aria-hidden="true">◐</i> Частично</span><span><i class="cal-plan" aria-hidden="true">●</i> Запланирована</span><span><i class="cal-open" aria-hidden="true">○</i> Без отметок</span></div>
 <p class="muted cal-note">Нажми на дату, чтобы открыть этот день.</p>
 </div><h3 class="hist-list-title">Все сохранённые тренировки</h3><div id="historyList"></div></div></section>
-<section id="progress" class="hidden"><div class="panel"><h2>Рабочие веса</h2>
+<section id="progress" class="hidden"><div class="panel" id="weekSummary" aria-labelledby="weekTitle"><h2 id="weekTitle">Итоги за неделю</h2>
+<div class="cal-head"><button type="button" class="secondary" id="weekPrev" aria-label="Предыдущая неделя">‹</button><b id="weekRange" aria-live="polite"></b><button type="button" class="secondary" id="weekNext" aria-label="Следующая неделя">›</button></div>
+<div class="week-stats">
+<div class="week-stat"><strong id="weekActive">0</strong><span>Дней с отметками</span></div>
+<div class="week-stat"><strong id="weekCompleted">0</strong><span>Тренировок завершено</span></div>
+<div class="week-stat"><strong id="weekSets">0</strong><span>Подходов отмечено</span></div>
+</div>
+<div class="cal-grid cal-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+<div class="cal-grid" id="weekDays" role="group" aria-labelledby="weekRange"></div>
+<div class="cal-legend"><span><i class="cal-done" aria-hidden="true">✓</i> Выполнена</span><span><i class="cal-part" aria-hidden="true">◐</i> Частично</span><span><i class="cal-plan" aria-hidden="true">●</i> Запланирована</span><span><i class="cal-open" aria-hidden="true">○</i> Без отметок</span></div>
+<p class="muted" id="weekNote"></p>
+</div><div class="panel"><h2>Рабочие веса</h2>
 <p class="foot">Каждая точка показывает самый тяжёлый отмеченный подход за дату. Неотмеченные подходы не учитываются.</p>
 <div class="grid2"><div><label for="progressExercise">Упражнение</label><select id="progressExercise"></select></div>
 <div><label for="progressRange">Период</label><select id="progressRange"><option value="0">Всё время</option><option value="30">Последние 30 дней</option><option value="90">Последние 90 дней</option></select></div></div>
@@ -804,7 +821,43 @@ function buildProgress(){
  }
  return indexed;
 }
+let weeklyOffset=0;
+const weekShortDate=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'});
+const weekEndDate=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+function weeklyDateKey(d){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function renderWeeklySummary(){
+ const today=localDate(),[y,m,d]=today.split('-').map(Number);
+ const now=new Date(y,m-1,d,12), mondayOffset=(now.getDay()+6)%7;
+ const start=d-mondayOffset+weeklyOffset*7, first=new Date(y,m-1,start,12), last=new Date(y,m-1,start+6,12);
+ const left=(first.getFullYear()===last.getFullYear()?weekShortDate:weekEndDate).format(first);
+ $('#weekRange').textContent=left+' – '+weekEndDate.format(last);
+ let days=0, completed=0, sets=0, scheduled=0, markup='';
+ for(let i=0;i<7;i++){
+  const date=new Date(y,m-1,start+i,12),key=weeklyDateKey(date),rows=db.days[key]||[];
+  const [style,symbol,status]=key>today&&rows.length?['cal-plan','●','Запланирована']:calendarStatus(rows,key,today);
+  if(style==='cal-plan')scheduled++;
+  if(key<=today){
+   let marked=0;
+   for(const row of rows){for(const set of (row.setDetails||[])){if(set.done)marked++;}}
+   if(marked)days++;
+   if(style==='cal-done')completed++;
+   sets+=marked;
+  }
+  markup+=`<button type="button" class="${style}" data-week-date="${key}" aria-label="${esc(calendarDayFormat.format(date)+': '+status)}" ${key===today?'aria-current="date"':''}><span>${date.getDate()}</span><span class="cal-dot" aria-hidden="true">${symbol}</span></button>`;
+ }
+ $('#weekActive').textContent=days;
+ $('#weekCompleted').textContent=completed;
+ $('#weekSets').textContent=sets;
+ $('#weekDays').innerHTML=markup;
+ $('#weekNote').textContent=(!days?'За эту неделю пока нет отмеченных подходов. ':'')+(scheduled?'Запланировано дней: '+scheduled+'. ':'')+'Нажми на дату, чтобы открыть этот день.';
+}
+$('#weekPrev').onclick=()=>{weeklyOffset--;renderWeeklySummary();};
+$('#weekNext').onclick=()=>{weeklyOffset++;renderWeeklySummary();};
+$('#weekDays').onclick=e=>openHistoryDay(e.target.closest('[data-week-date]')?.dataset.weekDate);
 function openProgress(){
+ renderWeeklySummary();
  const preferred=progressExercise.value;
  progressIndex=buildProgress();
  const choices=[...progressIndex].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru'));
