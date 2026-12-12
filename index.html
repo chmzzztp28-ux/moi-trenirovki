@@ -11,7 +11,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#796454;font-size:14px}
 dialog{max-width:min(100% - 24px,490px);width:100%;max-height:85dvh;overflow:auto;background:#fffaf5;color:#352c29;border:1px solid #e8ded3;border-radius:20px;padding:20px}
 dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21px;height:21px;flex-shrink:0}.hide-when-empty[hidden],#undoDay[hidden]{display:none}
 #body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}.template-group{padding:10px 0;border-top:1px solid #e8dbd1}.template-group h3{margin:0 0 8px;color:#614638;font-size:1.04rem}.last-session{padding:8px 10px;margin:9px 0;border-radius:10px;background:#f2e9df;color:#543f32;font-size:.81rem;overflow-wrap:anywhere}.last-session b,.last-session span{display:block}.last-session span{margin-top:3px}.rest-panel{margin:12px 0;padding:10px 12px;border:1px solid #e5d7ca;border-radius:12px}.rest-panel h3{margin:0 0 6px;font-size:1rem}.rest-controls{flex-wrap:wrap;gap:6px;margin-top:5px}.rest-controls label{margin:0;font-size:.81rem}.rest-controls select{width:auto;margin:0;padding:6px 9px}.rest-controls input[type=checkbox]{margin:0}.rest-controls .row{gap:5px}
-#restDock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;background:#563f32;color:#fff;border-radius:14px;box-shadow:0 4px 16px #28180e40;font-size:.83rem}#restDock[hidden]{display:none}#restClock{font-variant-numeric:tabular-nums;font-size:1.04rem}#restDock.finished{background:#36543e}#progress [hidden]{display:none!important}.progress-table{width:100%;margin-top:8px;border-collapse:collapse;font-size:.81rem}.progress-table th,.progress-table td{padding:7px 3px;text-align:left;border-bottom:1px solid #e8dbd1}.progress-table tbody th{font-weight:500}#progressExercise{min-width:0}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
+#restDock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;background:#563f32;color:#fff;border-radius:14px;box-shadow:0 4px 16px #28180e40;font-size:.83rem}#restDock[hidden]{display:none}#restClock{font-variant-numeric:tabular-nums;font-size:1.04rem}#restDock.finished{background:#36543e}#progress [hidden]{display:none!important}.progress-table{width:100%;margin-top:8px;border-collapse:collapse;font-size:.81rem}.progress-table th,.progress-table td{padding:7px 3px;text-align:left;border-bottom:1px solid #e8dbd1}.progress-table tbody th{font-weight:500}#progressExercise{min-width:0}.swap-actions{margin-top:7px;gap:6px;flex-wrap:wrap}#swapOptions{max-height:min(34vh,280px);overflow:auto;margin-top:8px;display:grid;gap:5px}.swap-choice{width:100%;text-align:left;border-radius:10px;overflow-wrap:anywhere}.swap-choice span{display:block;font-size:.73rem;margin-top:2px}.swap-choice[aria-pressed=true]{background:#e2d2c4;box-shadow:inset 0 0 0 1px #866a56}#swapSelected:empty{display:none}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
 <section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
 <div class="row rest-controls"><label class="row"><input type="checkbox" class="check" id="restAuto"> Автозапуск после подхода</label><label class="row"><input type="checkbox" class="check" id="restSound"> Со звуком</label></div>
@@ -62,7 +62,14 @@ dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21p
 <p class="foot">Сохранятся упражнения, подходы, повторы, веса и фото. Отметки о выполнении сбросятся только у копии.</p>
 <p class="foot" id="copyWorkoutError" role="status"></p><div class="editor-actions"><button type="submit">Копировать</button><button type="button" class="secondary" data-close-editor>Отмена</button></div>
 </form></dialog><dialog id="moveWorkoutDialog" aria-labelledby="moveWorkoutTitle"><form id="moveWorkoutForm"><h2 id="moveWorkoutTitle">Изменить дату тренировки</h2><label for="targetWorkoutDate">Новая дата</label><input id="targetWorkoutDate" name="date" type="date" required><p class="foot" id="moveError" role="status"></p><div class="editor-actions"><button type="submit">Сохранить дату</button><button type="button" class="secondary" data-close-editor>Отмена</button></div></form></dialog>
-<dialog id="editExerciseDialog" aria-labelledby="editExerciseTitle"><form id="editExerciseForm"><h2 id="editExerciseTitle">Изменить упражнение</h2><label for="editExerciseName">Название</label><input id="editExerciseName" name="name" required>
+<dialog id="exerciseSwapDialog" aria-labelledby="swapTitle">
+<h2 id="swapTitle">Заменить упражнение</h2><p class="foot" id="swapSource"></p>
+<label for="swapSearch">Поиск по библиотеке</label><input id="swapSearch" type="search" placeholder="Например, жим">
+<div id="swapOptions"></div><p id="swapSelected" role="status"></p>
+<p class="foot">Замена действует только в этой тренировке. Вес и отметки прежнего упражнения не переносятся.</p>
+<p id="swapNotice" role="status" class="foot"></p>
+<div class="editor-actions"><button type="button" id="swapApply" disabled>Заменить</button><button type="button" class="secondary" data-close-editor>Отмена</button></div>
+</dialog><dialog id="editExerciseDialog" aria-labelledby="editExerciseTitle"><form id="editExerciseForm"><h2 id="editExerciseTitle">Изменить упражнение</h2><label for="editExerciseName">Название</label><input id="editExerciseName" name="name" required>
 <label for="editExerciseCategory">Категория</label><select id="editExerciseCategory" name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select>
 <label for="editExerciseNotes">Описание / техника</label><textarea id="editExerciseNotes" name="notes"></textarea>
 <label for="editExercisePhoto">Заменить фото</label><input id="editExercisePhoto" name="photo" type="file" accept="image/*"><label class="row"><input type="checkbox" name="removePhoto"> Убрать фото только из этой тренировки</label>
@@ -180,6 +187,69 @@ function lastSessionMarkup(record,day){
  }).join('; ');
  return '<p class="last-session"><b>В прошлый раз · '+esc(dateLabel)+'</b><span>'+esc(summary)+'</span></p>';
 }
+let swapTarget=null,swapChoice=null,swapOptions=[],lastExerciseSwap=null;
+const swapDialog=$('#exerciseSwapDialog');
+function canUndoExerciseSwap(row){
+ const r=lastExerciseSwap;
+ return r&&r.day===$('#day').value&&row===r.next&&JSON.stringify(row)===r.snapshot;
+}
+function renderSwapOptions(){
+ const q=norm($('#swapSearch').value);
+ const matches=swapOptions.map((option,i)=>({...option,i})).filter(x=>norm(x.card.name).includes(q));
+ $('#swapOptions').innerHTML=matches.slice(0,60).map(({card,source,i})=>
+ '<button type="button" class="secondary swap-choice" data-swap-pick="'+i+'" aria-pressed="'+(swapChoice===card)+'"><b>'+esc(card.name)+'</b><span>'+esc([card.category,source].filter(Boolean).join(' · '))+'</span></button>').join('')||
+ '<p class="foot">Упражнения не найдены.</p>';
+ if(matches.length>60)$('#swapOptions').insertAdjacentHTML('beforeend','<p class="foot">Уточни название, чтобы увидеть остальные варианты.</p>');
+}
+function openSwap(index){
+ const rows=entries(),old=rows[index];
+ if(!old)return;
+ swapTarget={old,day:$('#day').value,snapshot:JSON.stringify(old)};
+ swapChoice=null;
+ const options=new Map();
+ for(const [cards,source] of [[db.library,'Моя библиотека'],[SHARED_LIBRARY,'Общая библиотека']]){
+  for(const card of cards){
+   const key=norm(card.name);
+   if(!key||key===norm(old.name))continue;
+   if(!options.has(key)||(!options.get(key).card.photo&&card.photo))options.set(key,{card,source});
+  }
+ }
+ swapOptions=[...options.values()].sort((a,b)=>a.card.name.localeCompare(b.card.name,'ru'));
+ $('#swapSource').textContent='Вместо «'+old.name+'» на '+swapTarget.day.split('-').reverse().join('.');
+ $('#swapSearch').value='';$('#swapSelected').textContent='';$('#swapNotice').textContent='';$('#swapApply').disabled=true;
+ renderSwapOptions();swapDialog.showModal();
+}
+$('#swapSearch').oninput=renderSwapOptions;
+$('#swapOptions').onclick=e=>{
+ const b=e.target.closest('button[data-swap-pick]');
+ if(!b)return;
+ swapChoice=swapOptions[+b.dataset.swapPick]?.card||null;
+ if(!swapChoice)return;
+ $('#swapSelected').textContent='Выбрано: '+swapChoice.name;
+ $('#swapApply').disabled=false;
+ for(const el of $('#swapOptions').querySelectorAll('[data-swap-pick]'))el.setAttribute('aria-pressed',el===b?'true':'false');
+};
+$('#swapApply').onclick=()=>{
+ const target=swapTarget,card=swapChoice,error=$('#swapNotice');
+ if(!target||!card)return;
+ const rows=db.days[target.day], i=rows?.indexOf(target.old)??-1;
+ if(i<0||target.day!==$('#day').value||JSON.stringify(target.old)!==target.snapshot){error.textContent='Упражнение изменилось. Закрой окно и выбери замену заново.';return;}
+ const count=Math.max(1,Math.min(50,Math.trunc(+card.sets)||3)),reps=String(card.reps??'');
+ const next={id:uid(),name:card.name,category:card.category||'',notes:card.notes||'',photo:card.photo||'',sets:count,reps,weight:'',done:false,
+  setDetails:Array.from({length:count},()=>({reps,weight:'',done:false}))};
+ rows[i]=next;
+ if(!save()){rows[i]=target.old;error.textContent='Не удалось сохранить. Прежнее упражнение осталось на месте.';return;}
+ lastExerciseSwap={day:target.day,next,old:target.old,snapshot:JSON.stringify(next)};
+ swapDialog.close();renderDay();toast('Упражнение заменено');
+};
+function undoExerciseSwap(index){
+ const rows=entries(), row=rows[index], r=lastExerciseSwap;
+ if(!row||!canUndoExerciseSwap(row)){renderDay();toast('Новое упражнение уже менялось.');return;}
+ rows[index]=r.old;
+ if(!save()){rows[index]=row;return;}
+ lastExerciseSwap=null;renderDay();toast('Прежнее упражнение возвращено');
+}
+
 function renderDay(){
  const arr=entries(),completed=arr.filter(x=>x.setDetails?.every(s=>s.done)).length;
  const day=$('#day').value,prior=lastSessionsFor(day,arr);
@@ -190,6 +260,7 @@ function renderDay(){
  <div class="exercise-head"><input class="check" type="checkbox" data-all="${i}" ${e.setDetails.every(s=>s.done)?'checked':''} aria-label="Все подходы выполнены">
  <div style="flex:1"><div class="exercise-title">${esc(e.name)}</div><div class="muted">${esc(e.category)} · ${e.setDetails.length} подх.</div></div>
  <div class="exercise-actions"><button class="secondary small" data-edit="${i}" aria-label="Изменить упражнение">✎</button><button class="danger small" data-del="${i}" aria-label="Удалить упражнение">✕</button></div></div>
+ <div class="row swap-actions"><button type="button" class="secondary small" data-swap="${i}">Заменить упражнение</button>${canUndoExerciseSwap(e)?'<button type="button" class="secondary small" data-unswap="'+i+'">Отменить замену упражнения</button>':''}</div>
  ${WorkoutPhotos.markup(e.photo,"Упражнение")}
  ${e.notes?`<p class="muted">${esc(e.notes)}</p>`:''}
  ${lastSessionMarkup(prior.get(norm(e.name)),day)}
@@ -215,6 +286,8 @@ $('#exercises').addEventListener('change',e=>{
  if(saved&&autoRest)startRest();
 });
 $('#exercises').addEventListener('click',e=>{
+ const swap=e.target.closest('button[data-swap],button[data-unswap]');
+ if(swap){if(swap.dataset.swap!==undefined)openSwap(+swap.dataset.swap);else undoExerciseSwap(+swap.dataset.unswap);return;}
  let t=e.target,arr=entries();
  if(t.dataset.del!==undefined){
   if(!confirm('Удалить упражнение из этого дня? Оно останется в библиотеке.'))return;
