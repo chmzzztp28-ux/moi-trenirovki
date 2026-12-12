@@ -7,11 +7,21 @@
 .library-item{display:flex;align-items:center;gap:10px;border-top:1px solid #eee3d8;padding:11px 0}
 .library-item img{width:62px;height:62px;object-fit:contain;border-radius:9px}
 details{margin-top:10px}summary{cursor:pointer;color:#796454;font-size:14px}
+.day-actions,.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+dialog{max-width:min(100% - 24px,490px);width:100%;max-height:85dvh;overflow:auto;background:#fffaf5;color:#352c29;border:1px solid #e8ded3;border-radius:20px;padding:20px}
+dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21px;height:21px;flex-shrink:0}.hide-when-empty[hidden],#undoDay[hidden]{display:none}
 </style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
-<section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
+<section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
 <section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyList"></div></div></section>
 <section id="body" class="hidden"><div class="panel"><h2>Мои параметры</h2><form id="bodyForm"><label>Дата измерения</label><input type="date" name="date" required><div class="grid2"><div><label>Вес, кг</label><input type="number" name="weight" min="1" step="0.1" required></div><div><label>Рост, см</label><input type="number" name="height" min="1" step="0.1"></div></div><label>Заметка</label><input name="notes" placeholder="Например, утреннее измерение"><button style="width:100%;margin-top:14px">Сохранить измерение</button></form></div><div class="panel"><h2>Динамика веса</h2><div id="weightStats" class="stats"></div><div id="weightChart"></div><div id="measurements"></div></div></section>
-<section id="settings" class="hidden"><div class="panel"><h2>Резервная копия</h2><p class="foot">Данные хранятся в браузере на этом устройстве. При очистке данных сайта они могут исчезнуть. Регулярно сохраняй резервную копию.</p><button id="export">Скачать копию JSON</button><label>Восстановить из копии</label><input id="import" type="file" accept="application/json,.json"><p class="foot">Импорт заменит текущие записи. Фото упражнений также входят в резервную копию.</p></div><div class="panel"><details><summary>Вход администратора библиотеки</summary><p class="foot">Вход нужен только тому, кто публикует карточки. Обычным пользователям аккаунт не нужен.</p><form id="cloudLogin"><label for="cloudEmail">Почта администратора</label><input id="cloudEmail" name="email" type="email" autocomplete="username" required><label for="cloudPassword">Пароль администратора приложения</label><input id="cloudPassword" name="password" type="password" autocomplete="current-password" required><button style="margin-top:10px">Войти</button></form><div id="cloudAdmin" hidden><label class="row"><input id="cloudAuto" type="checkbox" class="check"> Публиковать новые названия, категории и выбранные фото для всех, у кого есть ссылка</label><p class="foot">Старые фото и личный дневник не публикуются. Загружай только фото, которыми можно поделиться.</p><button id="cloudRetry" class="small" hidden>Повторить отправку</button> <button id="cloudLogout" class="secondary small">Выйти</button></div><p class="foot" id="cloudStatus" aria-live="polite"></p></details></div><div class="panel"><h2>Установка на iPhone</h2><p class="foot">Открой опубликованный сайт в Safari → Поделиться → На экран «Домой». Для работы без интернета один раз открой приложение при наличии сети.</p></div></section></main><div id="toast" role="status" aria-live="polite"></div><script src="./photos.js"></script><script>
+<section id="settings" class="hidden"><div class="panel"><h2>Резервная копия</h2><p class="foot">Данные хранятся в браузере на этом устройстве. При очистке данных сайта они могут исчезнуть. Регулярно сохраняй резервную копию.</p><button id="export">Скачать копию JSON</button><label>Восстановить из копии</label><input id="import" type="file" accept="application/json,.json"><p class="foot">Импорт заменит текущие записи. Фото упражнений также входят в резервную копию.</p></div><div class="panel"><details><summary>Вход администратора библиотеки</summary><p class="foot">Вход нужен только тому, кто публикует карточки. Обычным пользователям аккаунт не нужен.</p><form id="cloudLogin"><label for="cloudEmail">Почта администратора</label><input id="cloudEmail" name="email" type="email" autocomplete="username" required><label for="cloudPassword">Пароль администратора приложения</label><input id="cloudPassword" name="password" type="password" autocomplete="current-password" required><button style="margin-top:10px">Войти</button></form><div id="cloudAdmin" hidden><label class="row"><input id="cloudAuto" type="checkbox" class="check"> Публиковать новые названия, категории и выбранные фото для всех, у кого есть ссылка</label><p class="foot">Старые фото и личный дневник не публикуются. Загружай только фото, которыми можно поделиться.</p><button id="cloudRetry" class="small" hidden>Повторить отправку</button> <button id="cloudLogout" class="secondary small">Выйти</button></div><p class="foot" id="cloudStatus" aria-live="polite"></p></details></div><div class="panel"><h2>Установка на iPhone</h2><p class="foot">Открой опубликованный сайт в Safari → Поделиться → На экран «Домой». Для работы без интернета один раз открой приложение при наличии сети.</p></div></section></main>
+<dialog id="moveWorkoutDialog" aria-labelledby="moveWorkoutTitle"><form id="moveWorkoutForm"><h2 id="moveWorkoutTitle">Изменить дату тренировки</h2><label for="targetWorkoutDate">Новая дата</label><input id="targetWorkoutDate" name="date" type="date" required><p class="foot" id="moveError" role="status"></p><div class="editor-actions"><button type="submit">Сохранить дату</button><button type="button" class="secondary" data-close-editor>Отмена</button></div></form></dialog>
+<dialog id="editExerciseDialog" aria-labelledby="editExerciseTitle"><form id="editExerciseForm"><h2 id="editExerciseTitle">Изменить упражнение</h2><label for="editExerciseName">Название</label><input id="editExerciseName" name="name" required>
+<label for="editExerciseCategory">Категория</label><select id="editExerciseCategory" name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select>
+<label for="editExerciseNotes">Описание / техника</label><textarea id="editExerciseNotes" name="notes"></textarea>
+<label for="editExercisePhoto">Заменить фото</label><input id="editExercisePhoto" name="photo" type="file" accept="image/*"><label class="row"><input type="checkbox" name="removePhoto"> Убрать фото только из этой тренировки</label>
+<p class="foot">Подходы, повторы и вес можно изменить в самой тренировке. Изменения здесь не затронут общую библиотеку.</p><p class="foot" id="editExerciseError" role="status"></p>
+<div class="editor-actions"><button type="submit">Сохранить изменения</button><button type="button" class="secondary" data-close-editor>Отмена</button></div></form></dialog><div id="toast" role="status" aria-live="polite"></div><script src="./photos.js"></script><script>
 const SHARED_LIBRARY=[{"id": "shared-1", "name": "Подтягивания в гравитроне широким хватом", "category": "Силовая", "sets": 3, "reps": "12", "weight": "", "notes": "Установи подходящий противовес, двигайся плавно, не раскачивайся.", "photo": ""}, {"id": "shared-2", "name": "Тяга вертикального блока", "category": "Силовая", "sets": 4, "reps": "12", "weight": "", "notes": "Тяни рукоять к верхней части груди без рывков, контролируй возврат.", "photo": ""}, {"id": "shared-3", "name": "Тяга штанги в наклоне", "category": "Силовая", "sets": 4, "reps": "12", "weight": "", "notes": "Сохраняй нейтральное положение спины, веди локти назад.", "photo": ""}, {"id": "shared-4", "name": "Тяга гантели к поясу", "category": "Силовая", "sets": 4, "reps": "12", "weight": "", "notes": "Зафиксируй корпус и веди локоть вдоль туловища.", "photo": ""}, {"id": "shared-5", "name": "Обратная бабочка", "category": "Силовая", "sets": 4, "reps": "12", "weight": "", "notes": "Не поднимай плечи, разводи руки без рывков.", "photo": ""}, {"id": "shared-6", "name": "Отжимания широким хватом", "category": "Силовая", "sets": 3, "reps": "10", "weight": "", "notes": "Держи корпус ровным, выбирай посильную амплитуду.", "photo": ""}];const KEY='moi-trenirovki-v1';let db;try{db=JSON.parse(localStorage.getItem(KEY))||{days:{},measurements:[]}}catch{db={days:{},measurements:[]}};db.days ||= {};db.measurements ||= [];db.library ||= [];
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const localDate=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};$('#day').value=localDate();$('#bodyForm [name=date]').value=localDate();function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2300)}function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Не удалось сохранить запись. Проверь место на устройстве или скачай резервную копию.');return false}return true}function entries(){return db.days[$('#day').value]||[]}function uid(){return Date.now()+Math.random()}
 function norm(s){return String(s||'').trim().toLocaleLowerCase('ru')}
@@ -25,13 +35,15 @@ function migrate(){
   e.done=e.setDetails.every(s=>s.done)
  }));
 }
+let deletedWorkout=null, moveFrom='', exerciseToEdit=null;
 function renderDay(){
  const arr=entries(),completed=arr.filter(x=>x.setDetails?.every(s=>s.done)).length;
+ $('#dayActions').hidden=!arr.length;$('#undoDay').hidden=!deletedWorkout;
  $('#dayProgress').textContent=`${completed} из ${arr.length} выполнено`;
  $('#exercises').innerHTML=arr.length?arr.map((e,i)=>`<div class="exercise">
  <div class="exercise-head"><input class="check" type="checkbox" data-all="${i}" ${e.setDetails.every(s=>s.done)?'checked':''} aria-label="Все подходы выполнены">
  <div style="flex:1"><div class="exercise-title">${esc(e.name)}</div><div class="muted">${esc(e.category)} · ${e.setDetails.length} подх.</div></div>
- <div class="exercise-actions"><button class="secondary small" data-edit="${i}">✎</button><button class="danger small" data-del="${i}">✕</button></div></div>
+ <div class="exercise-actions"><button class="secondary small" data-edit="${i}" aria-label="Изменить упражнение">✎</button><button class="danger small" data-del="${i}" aria-label="Удалить упражнение">✕</button></div></div>
  ${WorkoutPhotos.markup(e.photo,"Упражнение")}
  ${e.notes?`<p class="muted">${esc(e.notes)}</p>`:''}
  <details open><summary>Подходы: ${e.setDetails.filter(s=>s.done).length} из ${e.setDetails.length} выполнено</summary>
@@ -55,12 +67,76 @@ $('#exercises').addEventListener('change',e=>{
 });
 $('#exercises').addEventListener('click',e=>{
  let t=e.target,arr=entries();
- if(t.dataset.del!==undefined&&confirm('Удалить упражнение из этого дня? Оно останется в библиотеке.'))arr.splice(+t.dataset.del,1);
+ if(t.dataset.del!==undefined){
+  if(!confirm('Удалить упражнение из этого дня? Оно останется в библиотеке.'))return;
+  const i=+t.dataset.del;const [removed]=arr.splice(i,1);
+  if(!save()){arr.splice(i,0,removed);return;}
+  renderDay();renderPicker();return;
+ }
  else if(t.dataset.addSet!==undefined){let x=arr[+t.dataset.addSet];x.setDetails.push({reps:x.setDetails.at(-1)?.reps||'',weight:x.setDetails.at(-1)?.weight||'',done:false})}
  else if(t.dataset.removeSet){let [i,j]=t.dataset.removeSet.split(':').map(Number);if(arr[i].setDetails.length>1)arr[i].setDetails.splice(j,1);else return toast('Нужен хотя бы один подход')}
- else if(t.dataset.edit!==undefined){let x=arr[+t.dataset.edit],name=prompt('Название упражнения',x.name);if(name===null)return;if(!name.trim())return toast('Название не может быть пустым');x.name=name.trim();let notes=prompt('Описание / техника',x.notes||'');if(notes!==null)x.notes=notes}
+ else if(t.dataset.edit!==undefined){openExerciseEditor(arr[+t.dataset.edit]);return}
  else return;
  save();renderDay();renderPicker();
+});
+document.querySelectorAll('[data-close-editor]').forEach(el=>el.onclick=()=>el.closest('dialog').close());
+const dateLabel=d=>d.split('-').reverse().join('.');
+$('#deleteDay').onclick=()=>{
+ const d=$('#day').value, previous=db.days[d];
+ if(!previous?.length||!confirm('Удалить тренировку за '+dateLabel(d)+'? Упражнения в библиотеке останутся.'))return;
+ delete db.days[d];
+ if(!save()){db.days[d]=previous;return;}
+ deletedWorkout={d,previous};
+ renderDay();renderPicker();toast('Тренировка удалена');
+};
+$('#undoDay').onclick=()=>{
+ if(!deletedWorkout)return;
+ const {d,previous}=deletedWorkout, current=db.days[d];
+ if(current?.length)return toast('На эту дату уже добавлена тренировка. Перенеси её, чтобы вернуть удалённую.');
+ db.days[d]=previous;
+ if(!save()){if(current)db.days[d]=current;else delete db.days[d];return;}
+ deletedWorkout=null;$('#day').value=d;renderDay();renderPicker();toast('Тренировка восстановлена');
+};
+$('#editDayDate').onclick=()=>{
+ moveFrom=$('#day').value;if(!entries().length)return;
+ $('#targetWorkoutDate').value=moveFrom;$('#moveError').textContent='';$('#moveWorkoutDialog').showModal();
+};
+$('#moveWorkoutForm').addEventListener('submit',e=>{
+ e.preventDefault();const to=$('#targetWorkoutDate').value, from=moveFrom;
+ if(to===from){$('#moveWorkoutDialog').close();return;}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(to)||!db.days[from]?.length){$('#moveError').textContent='Выбери корректную дату.';return;}
+ if(db.days[to]?.length){$('#moveError').textContent='На эту дату уже есть тренировка. Выбери другой день.';return;}
+ const moved=db.days[from], previous=db.days[to];db.days[to]=moved;delete db.days[from];
+ if(!save()){if(previous)db.days[to]=previous;else delete db.days[to];db.days[from]=moved;$('#moveError').textContent='Не удалось сохранить дату. Тренировка осталась на месте.';return;}
+ $('#day').value=to;$('#moveWorkoutDialog').close();renderDay();renderPicker();toast('Дата тренировки изменена');
+});
+function openExerciseEditor(row){
+ if(!row)return;
+ const f=$('#editExerciseForm');exerciseToEdit={row,day:$('#day').value};f.reset();
+ f.elements.name.value=row.name||'';f.elements.notes.value=row.notes||'';
+ const selector=f.elements.category;
+ selector.querySelectorAll('[data-custom]').forEach(o=>o.remove());
+ const category=row.category||'Силовая';
+ if(!Array.from(selector.options).some(o=>o.value===category)){const o=new Option(category,category);o.dataset.custom='true';selector.add(o);}
+ selector.value=category;$('#editExerciseError').textContent='';$('#editExerciseDialog').showModal();
+}
+$('#editExerciseForm').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.currentTarget, target=exerciseToEdit, button=f.querySelector('button[type=submit]');
+ const status=$('#editExerciseError'), name=f.elements.name.value.trim(), photo=f.elements.photo.files[0], remove=f.elements.removePhoto.checked;
+ const notes=f.elements.notes.value, category=f.elements.category.value;
+ if(!target||!name){status.textContent='Укажи название упражнения.';return;}
+ if(photo&&remove){status.textContent='Выбери что-то одно: заменить или убрать фото.';return;}
+ button.disabled=true;const cancel=f.querySelector('[data-close-editor]');cancel.disabled=true;status.textContent='';
+ const d=$('#editExerciseDialog'), prevent=ev=>ev.preventDefault();d.addEventListener('cancel',prevent);
+ try{
+  const {row,day}=target, changed=photo?await WorkoutPhotos.put(await WorkoutPhotos.optimize(photo)):remove?'':row.photo;
+  if(!db.days[day]?.includes(row))throw Error('Это упражнение уже не на выбранной дате.');
+  const old={name:row.name,notes:row.notes,category:row.category,photo:row.photo};
+  Object.assign(row,{name,notes,category,photo:changed});
+  if(!save()){Object.assign(row,old);throw Error('Не удалось сохранить изменения. Старая запись не удалена.');}
+  d.close();renderDay();renderPicker();toast('Упражнение обновлено');
+ }catch(err){status.textContent=err.message||'Не удалось сохранить упражнение.';}
+ finally{d.removeEventListener('cancel',prevent);button.disabled=false;cancel.disabled=false;}
 });
 function addFromLibrary(id){
  let b=[...SHARED_LIBRARY,...db.library].find(x=>String(x.id)===String(id));if(!b)return;
