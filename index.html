@@ -11,12 +11,18 @@ details{margin-top:10px}summary{cursor:pointer;color:#796454;font-size:14px}
 dialog{max-width:min(100% - 24px,490px);width:100%;max-height:85dvh;overflow:auto;background:#fffaf5;color:#352c29;border:1px solid #e8ded3;border-radius:20px;padding:20px}
 dialog::backdrop{background:#352c2966}dialog .row input[type=checkbox]{width:21px;height:21px;flex-shrink:0}.hide-when-empty[hidden],#undoDay[hidden]{display:none}
 #body [hidden]{display:none!important}.measure-buttons,.measure-row{flex-wrap:wrap;gap:7px}.measure-stats{margin:12px 0}.measure-stats .stat{min-width:0}.measure-stats .stat b{overflow-wrap:anywhere}.body-chart{display:block;width:100%;height:auto}.measure-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.measurement-chip{display:inline-block;background:#f3e9e1;color:#513d32;border-radius:20px;padding:4px 8px;font-size:12px}.measure-note{white-space:pre-wrap;overflow-wrap:anywhere}#bodyFields{margin-bottom:10px}#measurePasteDetails{margin:10px 0 14px}#measurePasteDetails summary{cursor:pointer;color:#614638;font-size:14px}#measureError:not(:empty){color:#9e3e3a}#bodyForm .measure-buttons{margin-top:12px}#body .bmi-stat{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border:1px solid currentColor}.bmi-stat .muted{color:inherit}.bmi-stat b{grid-column:2;grid-row:1/3;font-size:1.55rem}.bmi-status{font-size:.77rem;font-weight:650;grid-column:1}.bmi-low{background:#e8f2ff;color:#244f80}.bmi-normal{background:#e9f4e8;color:#2d593b}.bmi-high{background:#fff1d7;color:#714814}.template-summary,.template-card b{overflow-wrap:anywhere}.template-actions{flex-wrap:wrap;gap:6px}.template-group{padding:10px 0;border-top:1px solid #e8dbd1}.template-group h3{margin:0 0 8px;color:#614638;font-size:1.04rem}.last-session{padding:8px 10px;margin:9px 0;border-radius:10px;background:#f2e9df;color:#543f32;font-size:.81rem;overflow-wrap:anywhere}.last-session b,.last-session span{display:block}.last-session span{margin-top:3px}.rest-panel{margin:12px 0;padding:10px 12px;border:1px solid #e5d7ca;border-radius:12px}.rest-panel h3{margin:0 0 6px;font-size:1rem}.rest-controls{flex-wrap:wrap;gap:6px;margin-top:5px}.rest-controls label{margin:0;font-size:.81rem}.rest-controls select{width:auto;margin:0;padding:6px 9px}.rest-controls input[type=checkbox]{margin:0}.rest-controls .row{gap:5px}
-#restDock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;background:#563f32;color:#fff;border-radius:14px;box-shadow:0 4px 16px #28180e40;font-size:.83rem}#restDock[hidden]{display:none}#restClock{font-variant-numeric:tabular-nums;font-size:1.04rem}#restDock.finished{background:#36543e}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
+#restDock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:9px;white-space:nowrap;padding:8px 11px;background:#563f32;color:#fff;border-radius:14px;box-shadow:0 4px 16px #28180e40;font-size:.83rem}#restDock[hidden]{display:none}#restClock{font-variant-numeric:tabular-nums;font-size:1.04rem}#restDock.finished{background:#36543e}#progress [hidden]{display:none!important}.progress-table{width:100%;margin-top:8px;border-collapse:collapse;font-size:.81rem}.progress-table th,.progress-table td{padding:7px 3px;text-align:left;border-bottom:1px solid #e8dbd1}.progress-table tbody th{font-weight:500}#progressExercise{min-width:0}</style></head><body><main><div class="muted">ЛИЧНЫЙ ФИТНЕС-ДНЕВНИК 🤍</div><h1>МОИ ТРЕНИРОВКИ</h1><div class="muted">Планируй · отмечай · наблюдай прогресс</div><nav class="tabs"><button data-tab="today" class="active">Тренировка</button><button data-tab="library">Библиотека</button><button data-tab="history">История</button><button data-tab="progress">Прогресс</button><button data-tab="templates">Шаблоны</button><button data-tab="body">Параметры</button><button data-tab="settings">Данные</button></nav>
 <section id="today"><div class="panel"><label>Дата тренировки</label><input id="day" type="date"><div class="row spread" style="margin-top:12px"><span id="dayProgress" class="pill">0 из 0</span><button class="secondary small" id="copyPrev">Повторить прошлую</button></div><div id="dayActions" class="day-actions hide-when-empty" hidden><button class="secondary small" id="saveTemplate" type="button">Сохранить как шаблон</button><button class="secondary small" id="copyToDate" type="button">Копировать на дату</button><button class="secondary small" id="editDayDate" type="button">Изменить дату</button><button class="danger small" id="deleteDay" type="button">Удалить тренировку</button></div><button class="secondary small" id="undoDay" type="button" hidden>Вернуть удалённую тренировку</button><button class="secondary small" id="undoTemplateReplace" type="button" hidden>Отменить замену</button><div class="rest-panel"><h3>Таймер отдыха</h3>
 <div class="row rest-controls"><label for="restDuration">Интервал</label><select id="restDuration"><option value="60">60 сек</option><option value="90">90 сек</option><option value="180">3 мин</option></select><button id="restStart" class="secondary small" type="button">Запустить</button></div>
 <div class="row rest-controls"><label class="row"><input type="checkbox" class="check" id="restAuto"> Автозапуск после подхода</label><label class="row"><input type="checkbox" class="check" id="restSound"> Со звуком</label></div>
 </div><div id="exercises"></div></div><div class="panel"><h2>Добавить из библиотеки</h2><p class="foot">Выбирай из общей библиотеки или своих ранее внесённых упражнений.</p><input id="librarySearchToday" placeholder="Поиск ранее внесённых упражнений"><div id="libraryPicker"></div></div><div class="panel"><h2>Новое упражнение</h2><form id="exerciseForm"><label>Название</label><input name="name" required placeholder="Например, приседания"><div class="grid2"><div><label>Подходы</label><input name="sets" type="number" min="1" value="3"></div><div><label>Повторения / время</label><input name="reps" placeholder="12 или 45 сек"></div></div><div class="grid2"><div><label>Рабочий вес, кг</label><input name="weight" type="number" min="0" step="0.5" placeholder="Необязательно"></div><div><label>Категория</label><select name="category"><option>Силовая</option><option>Растяжка</option><option>Pole Dance</option><option>Кардио</option><option>Другое</option></select></div></div><label>Описание / техника</label><textarea name="notes" placeholder="Подсказки по выполнению"></textarea><label>Картинка упражнения (размер уменьшается автоматически)</label><input name="photo" type="file" accept="image/*"><button type="submit" style="margin-top:14px;width:100%">+ Добавить в тренировку</button><p class="foot" id="cloudFormStatus" aria-live="polite"></p></form></div></section>
 <section id="library" class="hidden"><div class="panel"><h2>Общая библиотека</h2><p class="foot">Готовый каталог доступен каждому пользователю. В нём могут быть общедоступные фото упражнений. Веса, заметки и история остаются на устройстве. Повторения примерные — адаптируй под свой план.</p><input id="sharedSearch" placeholder="Поиск в общей библиотеке"><div id="sharedLibraryList"></div></div><div class="panel"><h2>Моя библиотека упражнений</h2><p class="foot">Упражнения из старых тренировок добавляются автоматически. Здесь можно выбрать упражнение для выбранной даты, сохранить его фото и описание.</p><input id="librarySearch" placeholder="Найти упражнение"><div id="libraryList"></div></div></section><section id="history" class="hidden"><div class="panel"><h2>История тренировок</h2><div id="historyList"></div></div></section>
+<section id="progress" class="hidden"><div class="panel"><h2>Рабочие веса</h2>
+<p class="foot">Каждая точка показывает самый тяжёлый отмеченный подход за дату. Неотмеченные подходы не учитываются.</p>
+<div class="grid2"><div><label for="progressExercise">Упражнение</label><select id="progressExercise"></select></div>
+<div><label for="progressRange">Период</label><select id="progressRange"><option value="0">Всё время</option><option value="30">Последние 30 дней</option><option value="90">Последние 90 дней</option></select></div></div>
+<div id="progressStats" class="stats measure-stats" hidden></div><div id="progressChart"></div>
+<details id="progressLog" hidden><summary>Посмотреть значения по датам</summary><table class="progress-table"><thead><tr><th scope="col">Дата</th><th scope="col">Вес</th><th scope="col">Повторы / время</th></tr></thead><tbody id="progressRows"></tbody></table></details></div></section>
 <section id="templates" class="hidden"><div class="panel"><h2>Шаблоны тренировок</h2>
 <label for="templateTargetDate">Дата тренировки</label><input id="templateTargetDate" type="date">
 <p class="foot">Выбери дату, затем нужный шаблон. Чтобы создать шаблон, открой сохранённую тренировку и нажми «Сохранить как шаблон».</p>
@@ -636,7 +642,64 @@ $('#measurements').onclick=e=>{
  if(measureBeingEdited===row)resetMeasure();
  renderBody();toast('Замер удалён');
 };
-function switchTab(tab){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='today'){renderDay();renderPicker()}if(tab==='library'){renderLibrary();renderSharedLibrary()}if(tab==='history')renderHistory();if(tab==='templates'){$('#templateTargetDate').value=$('#day').value||localDate();renderTemplates()}if(tab==='body')renderBody()}document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('#export').onclick=async()=>{
+const progressExercise=$('#progressExercise'),progressRange=$('#progressRange');
+let progressIndex=new Map();
+function readWorkingWeight(raw){
+ const value=String(raw??'').trim();
+ if(!/^[0-9]+(?:[.,][0-9]+)?$/.test(value))return null;
+ const n=Number(value.replace(',','.'));
+ return Number.isFinite(n)&&n>=0&&n<=10000?n:null;
+}
+function buildProgress(){
+ const indexed=new Map(),today=localDate();
+ const dates=Object.keys(db.days).filter(d=>d<=today&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))).sort();
+ for(const date of dates){
+  for(const row of db.days[date]){
+   const key=norm(row.name);
+   if(!key)continue;
+   for(const set of row.setDetails||[]){
+    if(!set?.done)continue;
+    const value=readWorkingWeight(set.weight);
+    if(value===null)continue;
+    if(!indexed.has(key))indexed.set(key,{name:row.name,byDay:new Map()});
+    const exercise=indexed.get(key), current=exercise.byDay.get(date);
+    if(!current||value>current.value)exercise.byDay.set(date,{date,time:Date.parse(date),value,reps:String(set.reps??'').trim()});
+   }
+  }
+ }
+ return indexed;
+}
+function openProgress(){
+ const preferred=progressExercise.value;
+ progressIndex=buildProgress();
+ const choices=[...progressIndex].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru'));
+ progressExercise.innerHTML=choices.map(([key,data])=>'<option value="'+esc(key)+'">'+esc(data.name)+'</option>').join('');
+ progressExercise.disabled=progressRange.disabled=!choices.length;
+ if(progressIndex.has(preferred))progressExercise.value=preferred;
+ renderProgress();
+}
+function renderProgress(){
+ const chosen=progressIndex.get(progressExercise.value);
+ const days=+progressRange.value;
+ const since=days?Date.parse(localDate())-(days-1)*86400000:-Infinity;
+ const points=chosen?[...chosen.byDay.values()].filter(p=>p.time>=since):[];
+ const first=points[0],last=points.at(-1), max=points.reduce((best,p)=>p.value>best?p.value:best,-Infinity);
+ const diff=last&&first?Math.round((last.value-first.value)*100)/100:0;
+ const kg=n=> Number.isFinite(n)?fmtBody(n)+' кг':'—';
+ const delta=points.length>1?(diff>0?'+':'')+kg(diff):'—';
+ $('#progressStats').hidden=!points.length;
+ $('#progressStats').innerHTML=[['Последний',kg(last?.value)],['Максимум',kg(max)],['Изменение',delta]].map(([label,value])=>'<div class="stat"><b>'+value+'</b><span class="muted">'+label+'</span></div>').join('');
+ $('#progressChart').innerHTML=!chosen?'<p class="muted">Отметь выполненный подход с указанным весом, чтобы он появился здесь.</p>':
+ points.length===0?'<p class="muted">За выбранный период нет отмеченных подходов с весом.</p>':
+ points.length===1?'<p class="muted">Есть одна точка. График появится после второй тренировки с записанным весом.</p>':
+ chartBody(points,chosen.name,'кг');
+ $('#progressLog').hidden=!points.length;
+ $('#progressRows').innerHTML=points.slice().reverse().map(p=>'<tr><th scope="row">'+esc(p.date.split('-').reverse().join('.'))+'</th><td>'+kg(p.value)+'</td><td>'+esc(p.reps||'—')+'</td></tr>').join('');
+}
+progressExercise.onchange=renderProgress;
+progressRange.onchange=renderProgress;
+
+function switchTab(tab){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='today'){renderDay();renderPicker()}if(tab==='library'){renderLibrary();renderSharedLibrary()}if(tab==='history')renderHistory();if(tab==='progress')openProgress();if(tab==='templates'){$('#templateTargetDate').value=$('#day').value||localDate();renderTemplates()}if(tab==='body')renderBody()}document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('#export').onclick=async()=>{
  const b=$('#export');b.disabled=true;
  try{
   const snapshot=await portableWithTemplates(db);
